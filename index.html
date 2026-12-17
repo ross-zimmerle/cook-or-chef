@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cook or chef</title>
+<meta name="claude:search" content="An illustrated, animated infographic of the thinking tools from the essay The Cook and the Chef: first principles versus copying, the cook-to-chef spectrum, a decision-software diagram, dogma, tribes and misplaced fear. Readers play a why-game, step through an animated diagram and map where they act like a cook or a chef. Retro diner kitchen look in mint, cherry red and black-and-white checks, with picture-book scenes.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1f1b);
+--ink:light-dark(#141414,#eef6f2);
+--mut:light-dark(#4d5a55,#a8bdb4);
+--tile:light-dark(#bfe8d4,#173a31);
+--onTile:light-dark(#141414,#eef6f2);
+--onTileMut:light-dark(#2f4a40,#b6d2c6);
+--grid:light-dark(rgba(255,255,255,.5),rgba(255,255,255,.05));
+--glass:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.07));
+--glassline:light-dark(rgba(20,20,20,.14),rgba(255,255,255,.16));
+--soft:light-dark(#eaf7f0,#132a24);
+--card:light-dark(#ffffff,#17332c);
+--line:light-dark(#cfe5da,#25473d);
+--tom:light-dark(#d7263d,#ff4d5f);
+--teal:light-dark(#12806a,#1f9a80);
+--butter:#ffd15c;
+--skin:#f1c59c;--skin2:#d9a57a;
+--steel:light-dark(#c9d3cf,#7f948c);
+--hand:'Caveat',cursive;
+--disp:'Archivo','Helvetica Neue',Arial,sans-serif;
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--disp);line-height:1.05;margin:0}
+h2{font-size:clamp(32px,4.6vw,52px);font-weight:900;letter-spacing:-.02em;max-width:18ch}
+h3{font-size:21px;font-weight:800}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit}
+.band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.tile{background:var(--tile);color:var(--onTile);background-image:linear-gradient(var(--grid) 2px,transparent 2px),linear-gradient(90deg,var(--grid) 2px,transparent 2px);background-size:56px 56px}
+.soft{background:var(--soft)}
+.lede{font-size:clamp(17px,1.6vw,19px);color:var(--mut);max-width:62ch;margin-top:16px}
+.tile .lede{color:var(--onTileMut)}
+.hand{font-family:var(--hand);font-weight:700}
+.kick{font-family:var(--hand);font-size:26px;color:var(--tom);display:block;margin-bottom:6px;font-weight:700}
+.tile .kick{color:var(--tom)}
+.grid{display:grid;gap:20px}
+.c2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.c3{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.c4{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:22px}
+.tile .card{background:var(--glass);border-color:var(--glassline)}
+button{font:600 15px/1 Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,color .2s,transform .15s}
+button:hover{transform:translateY(-1px)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--tom);outline-offset:3px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.mt{margin-top:28px}
+
+/* nav */
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1.5px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:21}
+nav.top .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);max-width:1340px;margin:0 auto;scrollbar-width:none}
+nav.top a{flex:none;text-decoration:none;font:600 14px Inter;padding:10px 14px;border-radius:999px;color:var(--mut)}
+nav.top a:hover{background:var(--soft);color:var(--ink)}
+.scroll{overflow-x:auto}
+@media(max-width:900px){nav.top{position:static}}
+
+/* hero */
+.hero{margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(40px,6vw,72px));padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,56px);align-items:end}
+.hero h1{font-size:clamp(52px,8vw,104px);font-weight:900;letter-spacing:-.035em;line-height:.95}
+.hero .txt{padding-bottom:clamp(40px,6vw,80px)}
+.hero .src{font-size:14px;color:var(--onTileMut);margin-top:22px;max-width:46ch}
+.hero svg{display:block;width:100%;height:auto}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .txt{padding-bottom:0}}
+
+/* anims */
+.bob{animation:bob 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.bob2{animation:bob 4.2s ease-in-out -1.2s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bob{50%{transform:translateY(-7px) rotate(-2deg)}}
+.steam{animation:steam 3s ease-in infinite;transform-box:fill-box;transform-origin:bottom}
+.steam.d1{animation-delay:-1s}.steam.d2{animation-delay:-2s}
+@keyframes steam{0%{transform:translateY(10px) scaleY(.6);opacity:0}30%{opacity:.9}100%{transform:translateY(-34px) scaleY(1.1);opacity:0}}
+.dash{stroke-dasharray:6 8;animation:dash 1.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-28}}
+.rise{animation:rise 3.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.rise.r2{animation-delay:-.9s}.rise.r3{animation-delay:-1.8s}.rise.r4{animation-delay:-2.7s}
+@keyframes rise{50%{transform:translateY(-10px)}}
+.spin{animation:spin 9s linear infinite;transform-box:fill-box;transform-origin:center}
+.spin.rev{animation-direction:reverse;animation-duration:12s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pulse{animation:pulse 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.blink{animation:blink 5s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
+.sparkle{animation:sparkle 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes sparkle{0%,100%{transform:scale(.6) rotate(0);opacity:.3}50%{transform:scale(1.15) rotate(45deg);opacity:1}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* split */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:28px;overflow:hidden;border:2px solid var(--ink);margin-top:36px}
+.split>div{padding:clamp(22px,3vw,36px)}
+.split .ana{background:var(--soft)}
+.split .fp{background:var(--tom);color:#fff}
+.split h3{font-size:clamp(24px,2.6vw,32px);margin-bottom:10px}
+.split svg{width:100%;height:auto;display:block;margin:6px 0 14px}
+.quote{font-family:var(--hand);font-size:28px;line-height:1.1;margin:0 0 14px}
+@media(max-width:700px){.split{grid-template-columns:minmax(0,1fr)}}
+
+/* why game */
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 22px}
+.why{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:820px){.why{grid-template-columns:minmax(0,1fr)}}
+.chain{list-style:none;margin:0;padding:0;position:relative}
+.chain li{position:relative;padding:14px 18px 14px 64px;margin-bottom:12px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;opacity:0;transform:translateX(-12px);animation:in .45s ease forwards}
+.chain li::before{content:"why?";position:absolute;left:12px;top:50%;translate:0 -50%;font:700 20px var(--hand);color:var(--tom)}
+.chain li:first-child::before{content:"belief";color:var(--mut)}
+.chain li.floor{border:2.5px solid var(--ink);font-weight:600}
+.chain li.floor::before{content:"floor"}
+@keyframes in{to{opacity:1;transform:none}}
+.stamp{display:grid;place-items:center;text-align:center;border-radius:24px;padding:26px;min-height:260px;position:relative;overflow:hidden}
+.stamp.lab{background:var(--teal);color:#fff}
+.stamp.church{background:var(--butter);color:#1a1300}
+.stamp .big{font:900 clamp(44px,6vw,68px)/1 var(--disp);letter-spacing:-.03em;animation:thump .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes thump{from{transform:scale(1.6) rotate(-8deg);opacity:0}}
+.stamp p{margin:10px auto 0;max-width:34ch}
+.stamp .fix{margin-top:16px;padding-top:14px;border-top:2px dashed currentColor;font-size:15px}
+.stamp svg{width:110px;height:auto;margin-bottom:8px}
+
+/* spectrum */
+.track{position:relative;margin:34px 0 10px}
+.track .bar{height:14px;border-radius:99px;background:linear-gradient(90deg,var(--steel),var(--tom))}
+.track input{width:100%;margin:14px 0 0;accent-color:var(--tom);height:44px}
+.stations{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:10px}
+@media(max-width:820px){.stations{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.st{border-radius:20px;padding:18px;border:2px solid var(--line);background:var(--card);transition:transform .3s,border-color .3s,box-shadow .3s;cursor:pointer}
+.st.on{border-color:var(--tom);transform:translateY(-6px);box-shadow:0 14px 0 -6px var(--tom)}
+.st svg{width:100%;height:86px;display:block;margin-bottom:10px}
+.st h3{font-size:19px;margin-bottom:6px}
+.st .ex{font-size:15px;color:var(--mut);margin:8px 0 0;min-height:4.8em}
+.st.on .ex{color:var(--ink)}
+.note{font-size:14px;color:var(--mut)}
+.tile .note{color:var(--onTileMut)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;counter-reset:s;margin-top:28px}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}}
+.steps div{background:var(--glass);border:1.5px solid var(--glassline);border-radius:18px;padding:16px 14px;position:relative;font-size:15px;line-height:1.4}
+.steps b{display:block;font:800 17px var(--disp);margin-bottom:6px;color:var(--tom)}
+.steps div:last-child{background:var(--butter);color:#1a1300;border-color:var(--butter)}
+.steps div:last-child b{color:var(--tom)}
+.lookup{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.lookup span{background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px}
+.lookup i{font-style:normal;color:var(--tom);font-weight:800}
+
+/* software */
+.sw{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px;align-items:center;margin-top:28px}
+@media(max-width:900px){.sw{grid-template-columns:minmax(0,1fr)}}
+.sw svg{width:100%;height:auto;display:block}
+.sw .part{cursor:pointer}
+#swsvg [data-s]{transition:opacity .7s ease,transform .9s cubic-bezier(.3,1.35,.5,1);transform-box:fill-box;transform-origin:center}
+#swsvg [data-s].off{opacity:0;transform:scale(.35);pointer-events:none}
+#swsvg #goalG.off{transform:translateY(150px) scale(.3)}
+#swsvg .draw{stroke-dasharray:320;stroke-dashoffset:0;transition:stroke-dashoffset 1.3s ease .2s}
+#swsvg .off .draw{stroke-dashoffset:320}
+#swsvg.st7 .gc{animation:shake .45s ease-in-out 4;transform-box:fill-box}
+@keyframes shake{25%{transform:translateX(-7px) rotate(-4deg)}75%{transform:translateX(7px) rotate(4deg)}}
+#swsvg.alive #wantC{animation:drift 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+#swsvg.alive #realC{animation:drift 2.7s ease-in-out -1s infinite reverse;transform-box:fill-box;transform-origin:center}
+@keyframes drift{50%{transform:translateX(-8px) scale(1.04)}}
+.fly circle{animation:fly 1.8s linear infinite;transform-box:fill-box}
+.fly circle:nth-child(2){animation-delay:-.36s}.fly circle:nth-child(3){animation-delay:-.72s}.fly circle:nth-child(4){animation-delay:-1.08s}.fly circle:nth-child(5){animation-delay:-1.44s}
+@keyframes fly{0%{transform:translateY(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(-66px);opacity:0}}
+.storybar{margin-top:16px;background:var(--soft);border-radius:22px;padding:18px 20px}
+.cap{font:800 clamp(18px,1.9vw,22px)/1.3 var(--disp);min-height:3.2em}
+.cap small{display:block;font:700 21px/1.2 var(--hand);color:var(--tom);margin-bottom:2px}
+.ctrl{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+#sPrev,#sNext{width:44px;padding:0;font-size:18px}
+#sPlay{background:var(--tom);border-color:var(--tom);color:#fff}
+.dots{display:flex;gap:5px;flex:1 1 120px}
+.dots i{flex:1;height:7px;border-radius:9px;background:var(--line);transition:background .3s}
+.dots i.on{background:var(--tom)}
+.sw svg.focus .part{opacity:.28}
+.sw svg.focus .part.hl{opacity:1}
+.panel{background:var(--card);border:2px solid var(--ink);border-radius:24px;padding:24px;min-height:260px}
+.panel h3{font-size:26px;margin-bottom:8px}
+.panel .tag{font-family:var(--hand);font-size:22px;color:var(--tom)}
+.power{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.power span{border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600}
+.power span.hard{border-color:var(--tom);color:var(--tom)}
+
+/* ladder */
+.ladder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px;align-items:end}
+@media(max-width:820px){.ladder{grid-template-columns:minmax(0,1fr)}}
+.rung{border-radius:24px;padding:24px;color:#fff;position:relative}
+.rung:nth-child(1){background:#1c1c1c;min-height:300px}
+.rung:nth-child(2){background:var(--teal);min-height:340px}
+.rung:nth-child(3){background:var(--tom);min-height:380px}
+@media(max-width:820px){.rung{min-height:0!important}}
+.rung h3{font-size:28px}
+.rung .lvl{font-size:15px;opacity:.85;margin:4px 0 18px}
+.eq{font:600 16px/1.9 ui-monospace,Menlo,monospace}
+.eq em{font-style:normal;font-family:var(--hand);font-size:22px;font-weight:700;color:var(--butter);display:inline-block}
+.rung:nth-child(3) .eq em{color:#fff2c4}
+
+/* install */
+.bars{display:grid;gap:12px;margin-top:20px}
+.brow{display:grid;grid-template-columns:72px minmax(0,1fr) 56px;gap:12px;align-items:center;font-weight:600}
+.btrack{height:34px;background:var(--soft);border-radius:10px;overflow:hidden}
+.bfill{height:100%;background:var(--tom);border-radius:10px;animation:grow 1.6s cubic-bezier(.2,.8,.2,1) .3s backwards}
+@keyframes grow{from{width:0}}
+.relay{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.relay .p{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:14px;font-weight:600;text-align:center;width:88px}
+.relay svg{width:60px;height:60px}
+.relay .ar{font:700 26px var(--hand);color:var(--tom)}
+
+/* tribes */
+.tri{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:26px}
+@media(max-width:820px){.tri{grid-template-columns:minmax(0,1fr)}}
+.tri svg{width:100%;height:auto;display:block}
+.tri svg circle,.tri svg g.me{transition:all .9s cubic-bezier(.5,0,.2,1)}
+.versus{font:800 clamp(24px,2.8vw,34px)/1.15 var(--disp);margin:0 0 14px}
+.test{margin-top:36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:820px){.test{grid-template-columns:minmax(0,1fr)}}
+.bubble{background:var(--card);color:var(--ink);border-radius:22px;padding:18px 20px;position:relative;font-size:16px}
+.bubble b{display:block;font-family:var(--disp);margin-bottom:6px}
+
+/* fear */
+.scale{position:relative;margin-top:30px;height:420px;border-radius:24px;overflow:hidden;border:2px solid var(--ink)}
+.zone{position:absolute;top:0;bottom:0;display:flex;align-items:flex-start;padding:14px 16px;font:800 18px var(--disp)}
+.zone.lab{left:0;width:62%;background:var(--butter);color:#1a1300}
+.zone.dz{right:0;width:38%;background:var(--tom);color:#fff;justify-content:flex-end}
+.zone small{display:block;font:500 14px Inter;opacity:.85}
+.dot{position:absolute;transform:translate(-50%,-50%);background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600;white-space:nowrap;transition:left 1.1s cubic-bezier(.6,0,.2,1)}
+.axis{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);margin-top:8px}
+@media(max-width:600px){.scale{height:520px}.dot{font-size:13px;padding:5px 9px}}
+
+/* emperor */
+.emp{display:grid;grid-template-columns:repeat(7,auto);gap:8px;align-items:stretch;margin-top:30px}
+.emp .who{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px;text-align:center}
+.emp .who:last-child{border-color:var(--tom);background:var(--tom);color:#fff}
+.emp .who svg{width:100%;max-width:130px;height:auto;display:block;margin:0 auto 8px}
+.emp .who h3{font-size:18px;margin-bottom:6px}
+.emp .who p{font-size:14.5px;margin:0;line-height:1.45}
+.emp .ep{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;width:120px;font-family:var(--hand);font-size:20px;line-height:1.05;color:var(--tom);font-weight:700}
+.emp .ep span{font-size:38px;line-height:1}
+@media(max-width:1100px){.emp{grid-template-columns:minmax(0,1fr)}.emp .ep{width:auto;flex-direction:row;gap:10px;padding:2px 0}.emp .ep span{transform:rotate(90deg)}.emp .who{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;text-align:left;align-items:center}.emp .who svg{margin:0}}
+.blk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:20px;margin-top:34px}
+.blk .card h3{margin-bottom:8px}
+.sx{display:flex;gap:14px;align-items:center;margin-top:12px}
+.sx svg{width:92px;flex:none}
+
+/* kit */
+.kit{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.kit label{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;cursor:pointer;transition:border-color .2s,background .2s}
+.kit input{appearance:none;flex:none;width:28px;height:28px;border:2.5px solid var(--ink);border-radius:8px;margin:2px 0 0;display:grid;place-items:center;cursor:pointer;background:var(--card)}
+.kit input:checked{background:var(--tom);border-color:var(--tom)}
+.kit input:checked::after{content:"";width:8px;height:14px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.kit label:has(input:checked){border-color:var(--tom)}
+.kit b{display:block;font-family:var(--disp);font-size:17px;margin-bottom:2px}
+.kit span{font-size:15px;color:var(--mut)}
+.progress{display:flex;align-items:center;gap:14px;margin-top:20px;font-weight:600}
+.progress .pt{flex:1;height:12px;background:var(--soft);border-radius:99px;overflow:hidden;max-width:420px}
+.progress .pf{height:100%;background:var(--tom);width:0;transition:width .4s}
+.final{text-align:center}
+.final h2{max-width:none;font-size:clamp(40px,7vw,88px)}
+.final p{margin:18px auto 0;color:var(--onTileMut)}
+footer{font-size:14px;color:var(--mut)}
+/* v2 */
+nav.top{position:sticky}
+@media(max-width:900px){nav.top{position:relative}}
+.prog{position:absolute;left:0;bottom:-2px;height:3px;background:var(--tom);width:0;pointer-events:none}
+.prog i{position:absolute;right:-14px;top:-12px;width:26px;height:22px}
+nav.top a.on{background:var(--ink);color:var(--bg)}
+.tldr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:30px}
+.tldr a{display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 14px;align-items:start;text-decoration:none;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:16px;transition:transform .2s,border-color .2s}
+.tldr a:hover{transform:translateY(-4px);border-color:var(--tom)}
+.tldr svg{width:52px;height:52px;grid-row:span 2}
+.tldr b{font:800 17px/1.2 var(--disp)}
+.tldr span{font-size:14.5px;color:var(--mut);line-height:1.45}
+.ill{width:100%;height:auto;display:block;margin-bottom:14px}
+.card .ill{max-width:200px;height:110px}
+.scene{width:100%;height:auto;display:block;margin-top:28px;border-radius:26px;background:var(--tile)}
+.swing{animation:swing 3.2s ease-in-out infinite;transform-box:view-box}
+.swing.s2{animation-delay:-1s;animation-duration:3.8s}.swing.s3{animation-delay:-2s;animation-duration:3.5s}
+@keyframes swing{0%,100%{transform:rotate(4deg)}50%{transform:rotate(-4deg)}}
+.walk{animation:walk 1.4s ease-in-out infinite;transform-box:fill-box}
+@keyframes walk{50%{transform:translateY(-6px)}}
+.drop{animation:drop 1.8s ease-in infinite;transform-box:fill-box}
+@keyframes drop{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(26px);opacity:0}}
+.clap{animation:clap .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:bottom center}
+@keyframes clap{to{transform:rotate(14deg)}}
+.point{animation:point 1.2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:left center}
+@keyframes point{to{transform:rotate(-8deg)}}
+#them{transition:opacity .8s}
+.areas{display:grid;gap:10px;margin-top:22px}
+.area{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--soft);border-radius:999px;padding:4px}
+.seg button{border:0;min-height:40px;padding:0 6px;font-size:14px;border-radius:999px}
+.seg button[aria-pressed=true]{background:var(--tom);color:#fff}
+.kitchen{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:30px}
+.verdict{background:var(--teal);color:#fff;border-radius:24px;padding:24px}
+.verdict h3{font-size:24px;margin-bottom:10px}.verdict .note{color:rgba(255,255,255,.82)}.verdict .kick{color:var(--butter)}.verdict a{color:#fff}
+.verdict .meter{display:flex;gap:6px;margin:16px 0 6px}
+.verdict .meter i{flex:1;height:44px;border-radius:10px;background:rgba(255,255,255,.15);transition:background .4s}
+@media(max-width:860px){.kitchen{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.area{grid-template-columns:minmax(0,1fr)}.seg button{font-size:13px}}
+@media(max-width:560px){.stations{grid-template-columns:minmax(0,1fr)}.st{display:grid;grid-template-columns:110px minmax(0,1fr);gap:0 14px}.st svg{grid-row:span 3;height:auto;align-self:center}.st .ex{min-height:0}}
+@supports (animation-timeline:view()){
+ .card,.st,.rung,.emp .who,.tldr a,.kit label,.split,.panel,.verdict{animation:lift linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+ @keyframes lift{from{transform:translateY(40px) scale(.96)}}
+}
+/* v5 illustration */
+.scene2{width:100%;height:auto;display:block;margin-top:28px;border-radius:26px;border:1.5px solid var(--line);overflow:hidden}
+.knead{animation:knead 2.4s ease-in-out infinite}.knead.k2{animation-delay:-.8s}.knead.k3{animation-delay:-1.6s}
+@keyframes knead{50%{transform:translateX(16px)}}
+.squish{animation:squish 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes squish{50%{transform:scale(1.035,.965)}}
+.flicker{animation:flicker 1.1s steps(3) infinite}
+@keyframes flicker{50%{opacity:.55}}
+.ring{animation:ring .45s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}
+@keyframes ring{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+.pounce{animation:pounce 1.4s ease-in-out infinite;transform-box:fill-box}
+@keyframes pounce{50%{transform:translateX(22px)}}
+.run{animation:walk .45s ease-in-out infinite;transform-box:fill-box}
+.scan{animation:scan 1.5s ease-in-out infinite alternate;transform-box:view-box}
+@keyframes scan{to{transform:translateX(82px)}}
+.eject{animation:eject 2.4s ease-in-out infinite;transform-box:view-box}
+@keyframes eject{0%{transform:translate(0,0);opacity:0}10%{opacity:1}70%{transform:translate(96px,-22px) rotate(-4deg);opacity:1}100%{transform:translate(100px,-24px);opacity:0}}
+.wheelspin{stroke-dasharray:18 24;animation:dash .9s linear infinite}
+.tick{transform-box:view-box;transform-origin:58px 60px;animation:spin 12s linear infinite}
+.blinkled{animation:flicker .8s steps(2) infinite}
+/* v6 scenes */
+.tap{animation:tap .7s ease-in infinite;transform-box:fill-box;transform-origin:100% 100%}
+@keyframes tap{0%,60%,100%{transform:rotate(0)}30%{transform:rotate(-18deg)}}
+.write{animation:write 6s ease-out infinite}
+.chalk{animation:chalk 6s ease-in-out infinite}
+@keyframes chalk{0%,70%{opacity:1}80%{opacity:.15}88%{opacity:.15}100%{opacity:1}}
+.badge{animation:litc 8.4s linear infinite}
+.b1{animation-delay:1.2s}.b2{animation-delay:2.4s}.b3{animation-delay:3.6s}.b4{animation-delay:4.8s}.b5{animation-delay:6s}.b6{animation-delay:7.2s}
+@keyframes litc{0%,14%,100%{fill:#fff}2%,11%{fill:#ffd15c}}
+/* v7 mobile */
+.pan{margin-top:28px;border-radius:26px}
+.pan svg.scene,.pan svg.scene2{margin-top:0}
+.panhint{display:none}
+@media(max-width:700px){
+ .pan{overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);border-radius:0}
+ .pan::-webkit-scrollbar{display:none}
+ .pan svg.scene,.pan svg.scene2{width:700px;max-width:none}
+ .panhint{display:block;margin:8px 0 0;text-align:center}
+ .scale .dot{white-space:normal;width:max-content;max-width:64%;text-align:center;line-height:1.25}
+ .relay{flex-direction:column;align-items:flex-start;gap:2px}
+ .relay .p{flex-direction:row;width:auto!important;max-width:none!important;gap:12px}
+ .relay .ar{padding-left:18px}
+ .relay .arr{display:inline-block;transform:rotate(90deg)}
+ .lens{width:64px;top:26px}
+}
+.relay .arr{font-style:normal}
+/* v4 motion */
+.copyfly{animation:copyfly 4.8s ease-in-out infinite;transform-box:view-box}
+@keyframes copyfly{0%,12%{transform:translateX(0);opacity:0}16%{opacity:1}40%,52%{transform:translateX(140px);opacity:1}76%,88%{transform:translateX(280px);opacity:1}100%{transform:translateX(280px);opacity:0}}
+.chain li.floor::before{animation:hop .6s cubic-bezier(.3,1.6,.5,1) both;animation-delay:inherit}
+.chain li::before{display:inline-block}
+.stamp>div{animation:slam .55s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--d,0s)}
+@keyframes slam{from{transform:scale(1.7) rotate(-10deg);opacity:0}}
+.stamp .big{animation:none}
+.track{padding-top:34px}
+.hat{position:absolute;top:0;width:40px;height:34px;margin-left:-20px;transition:left .7s cubic-bezier(.3,1.4,.5,1);pointer-events:none}
+.hat svg{width:100%;height:100%;animation:bob 1.6s ease-in-out infinite;transform-box:fill-box}
+.st.on svg{animation:hop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes hop{40%{transform:translateY(-10px) rotate(-3deg)}}
+.steps div{animation:lit 8.4s ease-in-out infinite}
+.steps div:nth-child(2){animation-delay:1.2s}.steps div:nth-child(3){animation-delay:2.4s}.steps div:nth-child(4){animation-delay:3.6s}.steps div:nth-child(5){animation-delay:4.8s}.steps div:nth-child(6){animation-delay:6s}.steps div:nth-child(7){animation-delay:7.2s}
+@keyframes lit{0%,15%,100%{transform:none;box-shadow:0 0 0 0 transparent}6%{transform:translateY(-8px);box-shadow:0 10px 0 -3px var(--tom)}}
+.lookup i{display:inline-block;animation:nudge 1.3s ease-in-out infinite}
+@keyframes nudge{50%{translate:6px 0}}
+.eq em{animation:write 9s ease-out infinite}
+.eq em:nth-of-type(2){animation-delay:.5s}.eq em:nth-of-type(3){animation-delay:1s}
+@keyframes write{0%{clip-path:inset(0 100% 0 0)}12%,100%{clip-path:inset(0 0 0 0)}}
+.cm{margin-top:18px;font:700 19px var(--hand)}
+.cm div{height:12px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden;margin-top:4px}
+.cm i{display:block;height:100%;background:#fff;border-radius:9px;transform-origin:left;animation:wob var(--t,4s) ease-in-out infinite}
+@keyframes wob{50%{transform:scaleX(var(--k,1))}}
+.relay .ar,.relay .p svg{animation:pass 3.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes pass{0%,22%,100%{transform:none}8%{transform:translateY(-6px) scale(1.12)}}
+#crowd{transition:transform .9s cubic-bezier(.5,0,.2,1)}
+.test .bubble{position:relative}
+.test .bubble::after{content:"";position:absolute;left:28px;bottom:-10px;border:10px solid transparent;border-top-color:var(--card);border-bottom:0}
+.test .bubble:last-child::after{border-top-color:var(--tom)}
+.test .bubble:last-child{animation:quake 4s ease-in-out infinite}
+@keyframes quake{0%,80%,100%{transform:none}83%{transform:translateX(-6px) rotate(-1.5deg)}86%{transform:translateX(6px) rotate(1.5deg)}89%{transform:translateX(-4px)}92%{transform:translateX(3px)}}
+.scale .dot.scared{animation:shiver .28s linear infinite}
+@keyframes shiver{0%,100%{transform:translate(-50%,-50%)}25%{transform:translate(calc(-50% - 1.5px),-50%) rotate(-1deg)}75%{transform:translate(calc(-50% + 1.5px),-50%) rotate(1deg)}}
+.emp .ep span{display:inline-block;animation:nudge 1.3s ease-in-out infinite}
+@media(max-width:1100px){.emp .ep span{animation-name:nudgeY}}
+@keyframes nudgeY{50%{translate:0 6px}}
+.kit input:checked{animation:popc .4s cubic-bezier(.3,1.8,.5,1)}
+@keyframes popc{40%{transform:scale(1.3)}}
+.verdict .meter i{animation:grow2 .6s cubic-bezier(.3,1.6,.5,1) backwards}
+.verdict .meter i:nth-child(2){animation-delay:.06s}.verdict .meter i:nth-child(3){animation-delay:.12s}.verdict .meter i:nth-child(4){animation-delay:.18s}.verdict .meter i:nth-child(5){animation-delay:.24s}.verdict .meter i:nth-child(6){animation-delay:.3s}
+@keyframes grow2{from{transform:scaleY(.2)}}
+.squig{display:block;width:170px;height:16px;margin:12px 0 0;fill:none;stroke:var(--tom);stroke-width:4;stroke-linecap:round}
+@supports (animation-timeline:view()){.squig path{stroke-dasharray:240;animation:sq linear both;animation-timeline:view();animation-range:entry 30% cover 40%}@keyframes sq{from{stroke-dashoffset:240}}}
+.final .wrap{position:relative}
+.lens{position:absolute;top:44px;left:4%;width:clamp(90px,12vw,150px);pointer-events:none;animation:sweep 8s ease-in-out infinite alternate}
+@keyframes sweep{to{left:calc(96% - clamp(90px,12vw,150px))}}
+@media(prefers-reduced-motion:reduce){.card,.st,.rung,.emp .who,.tldr a,.steps div,.kit label,.bubble,.split,.stamp,.panel,.verdict,.lens{animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band tile hero">
+  <div class="wrap">
+    <div class="txt">
+      <span class="kick">a field guide to thinking for yourself</span>
+      <h1>Cook or chef?</h1>
+      <p class="lede">Most of what we decide, we copy. A cook follows someone else's recipe. A chef works it out from the raw ingredients. This is how to tell which one you're being, and how to be the chef more often.</p>
+      <p class="src">Distilled from Tim Urban's 2015 Wait But Why essay <a href="https://waitbutwhy.com/2015/11/the-cook-and-the-chef-musks-secret-sauce.html">“The Cook and the Chef”</a>. The founder biography is cut. The thinking tools are kept.</p>
+    </div>
+    <svg viewBox="0 0 800 470" role="img" aria-label="A cook reads a recipe card beside a steaming pot, while a chef examines an egg above raw ingredients whose dashed lines build towards a new dish">
+      <!-- shelf + tiles light -->
+      <rect x="0" y="0" width="800" height="470" fill="none"/>
+      <!-- counter -->
+      <defs><pattern id="chk" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#fff"/><rect width="8" height="8" fill="#141414"/><rect x="8" y="8" width="8" height="8" fill="#141414"/></pattern></defs><rect x="0" y="372" width="800" height="22" rx="4" fill="#ffffff"/><rect x="0" y="372" width="800" height="3" fill="#e8efec"/>
+      <g fill="#141414" opacity=".13"><ellipse cx="76" cy="376" rx="54" ry="4"/><ellipse cx="474" cy="376" rx="22" ry="3.5"/><ellipse cx="562" cy="376" rx="26" ry="3.5"/><ellipse cx="692" cy="376" rx="12" ry="3"/><ellipse cx="741" cy="376" rx="16" ry="3"/><ellipse cx="191" cy="378" rx="76" ry="5"/><ellipse cx="626" cy="378" rx="70" ry="5"/></g>
+      <rect x="0" y="394" width="800" height="76" fill="#d7263d"/>
+      <rect x="0" y="394" width="800" height="16" fill="url(#chk)"/>
+      <g fill="#c01f35"><rect x="40" y="420" width="150" height="56" rx="6"/><rect x="215" y="420" width="150" height="56" rx="6"/><rect x="435" y="420" width="150" height="56" rx="6"/><rect x="610" y="420" width="150" height="56" rx="6"/></g>
+      <g fill="#e9eef0"><rect x="100" y="436" width="30" height="6" rx="3"/><rect x="275" y="436" width="30" height="6" rx="3"/><rect x="495" y="436" width="30" height="6" rx="3"/><rect x="670" y="436" width="30" height="6" rx="3"/></g>
+
+      <defs><linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8d6" stop-opacity=".8"/><stop offset="1" stop-color="#fff8d6" stop-opacity="0"/></linearGradient></defs>
+      <polygon points="180,66 220,66 318,330 82,330" fill="url(#cone)"/>
+      <line x1="200" y1="0" x2="200" y2="40" stroke="#141414" stroke-width="3"/>
+      <path d="M168 66 Q170 34 200 34 Q230 34 232 66Z" fill="#d7263d"/><path d="M212 36 Q230 40 232 66 L218 66Z" fill="#a81c2f"/><rect x="166" y="63" width="68" height="6" rx="3" fill="#141414"/><ellipse cx="200" cy="70" rx="10" ry="6" fill="#fff8d6"/>
+      <g><circle cx="58" cy="60" r="38" fill="#fff" stroke="#141414" stroke-width="5"/><g stroke="#141414" stroke-width="3" stroke-linecap="round"><line x1="58" y1="28" x2="58" y2="35"/><line x1="90" y1="60" x2="83" y2="60"/><line x1="58" y1="92" x2="58" y2="85"/><line x1="26" y1="60" x2="33" y2="60"/></g><line x1="58" y1="60" x2="72" y2="52" stroke="#141414" stroke-width="4" stroke-linecap="round"/><line class="tick" x1="58" y1="60" x2="58" y2="32" stroke="#d7263d" stroke-width="2.5" stroke-linecap="round"/><circle cx="58" cy="60" r="4" fill="#141414"/></g>
+      <rect x="664" y="74" width="136" height="7" rx="3" fill="#141414"/>
+      <g><rect x="672" y="40" width="28" height="34" rx="6" fill="#eef7f3" stroke="#141414" stroke-width="2"/><rect x="675" y="54" width="22" height="18" rx="4" fill="#ffd15c"/><rect x="670" y="35" width="32" height="8" rx="3" fill="#d7263d"/></g>
+      <g><rect x="708" y="48" width="24" height="26" rx="6" fill="#eef7f3" stroke="#141414" stroke-width="2"/><rect x="711" y="58" width="18" height="14" rx="4" fill="#d7263d"/><rect x="706" y="43" width="28" height="7" rx="3" fill="#12806a"/></g>
+      <g class="swing s2" style="transform-origin:760px 74px"><path d="M746 52 L774 52 L770 74 L750 74Z" fill="#c8693c"/><path d="M760 52 Q750 30 740 26 M760 52 Q762 28 770 18 M760 52 Q772 36 786 34" stroke="#3f9a4d" stroke-width="3" fill="none"/><g fill="#57b894"><ellipse cx="740" cy="26" rx="8" ry="5" transform="rotate(-20 740 26)"/><ellipse cx="770" cy="18" rx="5" ry="8"/><ellipse cx="786" cy="34" rx="8" ry="5" transform="rotate(20 786 34)"/></g></g>
+      <!-- utensil rail -->
+      <rect x="330" y="8" width="140" height="6" rx="3" fill="#141414"/>
+      <g class="swing" style="transform-origin:360px 11px"><line x1="360" y1="11" x2="360" y2="96" stroke="#c9d1e6" stroke-width="5" stroke-linecap="round"/><path d="M346 96 a14 14 0 0 0 28 0z" fill="#c9d1e6"/><path d="M366 96 a14 14 0 0 1 -8 13" fill="none" stroke="#9aa6c8" stroke-width="3"/></g>
+      <g class="swing s2" style="transform-origin:400px 11px"><line x1="400" y1="11" x2="400" y2="64" stroke="#d7263d" stroke-width="6" stroke-linecap="round"/><path d="M400 64 c-14 10 -14 40 0 48 c14 -8 14 -38 0 -48z M400 64 v48 M393 68 c-6 12 -6 30 7 44 M407 68 c6 12 6 30 -7 44" fill="none" stroke="#c9d1e6" stroke-width="2.5"/></g>
+      <g class="swing s3" style="transform-origin:440px 11px"><line x1="440" y1="11" x2="440" y2="70" stroke="var(--tom)" stroke-width="6" stroke-linecap="round"/><rect x="428" y="70" width="24" height="32" rx="5" fill="#c9d1e6"/><g stroke="#9aa6c8" stroke-width="2.5"><line x1="434" y1="78" x2="434" y2="96"/><line x1="440" y1="78" x2="440" y2="96"/><line x1="446" y1="78" x2="446" y2="96"/></g></g>
+
+      <!-- ===== COOK ===== -->
+      <g>
+        <!-- body -->
+        <path d="M120 372 C120 300 140 262 190 262 C240 262 262 300 262 372Z" fill="#d7263d"/>
+        <path d="M240 280 C254 300 262 330 262 372 L232 372Z" fill="#a81c2f"/>
+        <path d="M150 372 L156 292 C170 284 210 284 224 292 L230 372Z" fill="#fff"/>
+        <path d="M212 290 C220 292 224 292 224 292 L230 372 L214 372Z" fill="#dfe4f5"/>
+        <rect x="178" y="306" width="24" height="18" rx="4" fill="none" stroke="#c9d1e6" stroke-width="3"/>
+        <!-- head -->
+        <circle cx="190" cy="222" r="38" fill="#f1c59c"/>
+        <path d="M218 200 A38 38 0 0 1 214 252 A38 38 0 0 0 218 200Z" fill="#d9a57a"/>
+        <path d="M206 254 A38 38 0 0 0 226 216 A40 40 0 0 1 206 254Z" fill="#d9a57a"/>
+        <!-- paper cap -->
+        <path d="M150 204 L156 180 L226 180 L232 204 Z" fill="#fff"/>
+        <rect x="150" y="198" width="82" height="10" rx="3" fill="#dfe4f5"/>
+        <!-- eyes looking at card -->
+        <g class="blink"><circle cx="200" cy="226" r="4" fill="#0f1630"/><circle cx="218" cy="226" r="4" fill="#0f1630"/></g>
+        <path d="M200 244 Q208 248 214 244" stroke="#0f1630" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <!-- arm + card -->
+        <path d="M240 300 C262 300 276 286 282 262" stroke="#d7263d" stroke-width="18" fill="none" stroke-linecap="round"/>
+        <g class="bob">
+          <rect x="254" y="178" width="96" height="114" rx="8" fill="#fff" transform="rotate(8 302 235)"/>
+          <g transform="rotate(8 302 235)">
+            <rect x="254" y="178" width="96" height="24" rx="8" fill="#ffd15c"/>
+            <text x="302" y="196" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="13" fill="#0f1630">RECIPE</text>
+            <g stroke="#c9d1e6" stroke-width="4" stroke-linecap="round"><line x1="266" y1="216" x2="338" y2="216"/><line x1="266" y1="230" x2="326" y2="230"/><line x1="266" y1="244" x2="336" y2="244"/><line x1="266" y1="258" x2="314" y2="258"/><line x1="266" y1="272" x2="330" y2="272"/></g>
+            <circle cx="262" cy="216" r="3" fill="#d7263d"/><circle cx="262" cy="230" r="3" fill="#d7263d"/><circle cx="262" cy="244" r="3" fill="#d7263d"/>
+          </g>
+          <circle cx="284" cy="266" r="11" fill="#f1c59c"/>
+        </g>
+        <!-- pot -->
+        <path d="M30 326 L118 326 L112 372 L36 372Z" fill="#c9d1e6"/>
+        <path d="M96 326 L118 326 L112 372 L92 372Z" fill="#9aa6c8"/>
+        <rect x="24" y="318" width="100" height="12" rx="6" fill="#e6ebf8"/>
+        <rect x="14" y="334" width="18" height="8" rx="4" fill="#9aa6c8"/><rect x="116" y="334" width="18" height="8" rx="4" fill="#9aa6c8"/>
+        <g stroke="#ffffff" stroke-width="6" fill="none" stroke-linecap="round" opacity="1">
+          <path class="steam" d="M52 310 q-10 -14 0 -26 q10 -12 0 -26"/>
+          <path class="steam d1" d="M74 310 q-10 -14 0 -26 q10 -12 0 -26"/>
+          <path class="steam d2" d="M96 310 q-10 -14 0 -26 q10 -12 0 -26"/>
+        </g>
+        <text x="132" y="120" font-family="Caveat" font-weight="700" font-size="30" fill="var(--tom)">follows the recipe</text>
+        <path d="M200 128 q10 22 0 40" stroke="var(--tom)" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M193 160 l7 10 l6 -11" stroke="var(--tom)" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </g>
+
+      <!-- ===== CHEF ===== -->
+      <g>
+        <!-- dish being built -->
+        <g class="rise">
+          <ellipse cx="560" cy="96" rx="70" ry="16" fill="none" stroke="var(--ink)" stroke-width="3" stroke-dasharray="7 7"/>
+          <path d="M500 92 Q560 40 620 92" fill="none" stroke="var(--ink)" stroke-width="3" stroke-dasharray="7 7"/>
+          <text x="560" y="84" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="30" fill="var(--tom)">?</text>
+        </g>
+        <path class="sparkle" d="M648 50 l5 12 l12 5 l-12 5 l-5 12 l-5 -12 l-12 -5 l12 -5z" fill="var(--tom)"/>
+        <path class="sparkle" style="animation-delay:-1.1s" d="M470 70 l4 9 l9 4 l-9 4 l-4 9 l-4 -9 l-9 -4 l9 -4z" fill="var(--ink)"/>
+        <!-- build lines -->
+        <g stroke="var(--tom)" stroke-width="3" fill="none" stroke-linecap="round">
+          <path class="dash" d="M470 340 C470 230 520 170 540 116"/>
+          <path class="dash" d="M560 336 C560 250 560 180 560 116"/>
+          <path class="dash" d="M738 338 C738 240 620 170 584 116"/>
+          <path class="dash" d="M690 340 C680 250 600 170 572 116"/>
+        </g>
+        <!-- body -->
+        <path d="M560 372 C560 300 580 264 626 264 C672 264 692 300 692 372Z" fill="#fff"/>
+        <path d="M672 282 C686 302 692 330 692 372 L664 372Z" fill="#dfe4f5"/>
+        <g fill="#0f1630"><circle cx="610" cy="300" r="4"/><circle cx="642" cy="300" r="4"/><circle cx="610" cy="322" r="4"/><circle cx="642" cy="322" r="4"/></g>
+        <path d="M600 272 L626 292 L652 272" fill="none" stroke="#d7263d" stroke-width="8" stroke-linejoin="round"/>
+        <!-- head -->
+        <circle cx="626" cy="226" r="38" fill="#f1c59c"/>
+        <path d="M640 258 A38 38 0 0 0 660 220 A40 40 0 0 1 640 258Z" fill="#d9a57a"/>
+        <!-- toque -->
+        <rect x="592" y="180" width="68" height="22" rx="4" fill="#fff"/>
+        <rect x="592" y="196" width="68" height="8" rx="3" fill="#dfe4f5"/>
+        <circle cx="600" cy="160" r="22" fill="#fff"/><circle cx="626" cy="146" r="26" fill="#fff"/><circle cx="652" cy="160" r="22" fill="#fff"/>
+        <path d="M660 150 A22 22 0 0 1 664 176 L652 182Z" fill="#dfe4f5"/>
+        <!-- eyes up at egg -->
+        <g class="blink"><circle cx="606" cy="220" r="4" fill="#0f1630"/><circle cx="624" cy="218" r="4" fill="#0f1630"/></g>
+        <path d="M606 242 q8 -4 14 0" stroke="#0f1630" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <!-- arm with egg -->
+        <path d="M584 300 C560 296 546 280 540 252" stroke="#fff" stroke-width="18" fill="none" stroke-linecap="round"/>
+        <g class="bob2">
+          <circle cx="538" cy="240" r="11" fill="#f1c59c"/>
+          <ellipse cx="538" cy="214" rx="14" ry="18" fill="#fff6e6"/>
+          <path d="M546 202 A14 18 0 0 1 548 226" stroke="#e8d8bb" stroke-width="4" fill="none"/>
+          <!-- magnifier -->
+          <circle cx="510" cy="190" r="20" fill="rgba(255,255,255,.35)" stroke="var(--ink)" stroke-width="5"/>
+          <line x1="524" y1="204" x2="534" y2="214" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/>
+        </g>
+        <!-- ingredients -->
+        <g class="rise r2"><circle cx="470" cy="352" r="20" fill="#d7263d"/><path d="M478 336 A20 20 0 0 1 488 360 A22 22 0 0 0 478 336Z" fill="#a81c2f"/><path d="M462 334 q8 -8 16 0 q-8 4 -16 0z" fill="#3f9a4d"/></g>
+        <g class="rise r3"><path d="M536 372 L540 330 Q560 318 580 330 L584 372Z" fill="#f4e7c8"/><path d="M566 324 Q576 326 580 330 L584 372 L568 372Z" fill="#dccca4"/><text x="560" y="358" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="11" fill="#8a6b2a">FLOUR</text></g>
+        <g class="rise r4"><rect x="726" y="330" width="26" height="42" rx="8" fill="#e6ebf8"/><rect x="726" y="322" width="26" height="12" rx="5" fill="#9aa6c8"/><g fill="#0f1630"><circle cx="734" cy="327" r="1.6"/><circle cx="740" cy="327" r="1.6"/><circle cx="746" cy="327" r="1.6"/></g></g>
+        <g class="rise"><path d="M690 372 Q692 334 690 300" stroke="#c99b3a" stroke-width="4" fill="none"/><g fill="#e2b552"><ellipse cx="684" cy="310" rx="5" ry="9" transform="rotate(-25 684 310)"/><ellipse cx="696" cy="316" rx="5" ry="9" transform="rotate(25 696 316)"/><ellipse cx="684" cy="326" rx="5" ry="9" transform="rotate(-25 684 326)"/><ellipse cx="696" cy="332" rx="5" ry="9" transform="rotate(25 696 332)"/><ellipse cx="690" cy="298" rx="5" ry="9"/></g></g>
+        <text x="798" y="168" text-anchor="end" font-family="Caveat" font-weight="700" font-size="25" fill="var(--tom)">builds from</text><text x="798" y="193" text-anchor="end" font-family="Caveat" font-weight="700" font-size="25" fill="var(--tom)">raw ingredients</text>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<nav class="top" aria-label="Sections"><div class="scroll">
+  <a href="#split">The core split</a><a href="#why">Why game</a><a href="#spectrum">Spectrum</a><a href="#software">Your software</a><a href="#certainty">Certainty</a><a href="#install">Where it comes from</a><a href="#tribes">Tribes</a><a href="#fear">Fear</a><a href="#emperor">Three epiphanies</a><a href="#kit">Field guide</a>
+</div><div class="prog" id="prog"><i><svg viewBox="0 0 26 22" aria-hidden="true"><rect x="5" y="14" width="16" height="7" rx="2" fill="var(--tom)"/><circle cx="7" cy="10" r="6" fill="var(--tom)"/><circle cx="13" cy="7" r="7" fill="var(--tom)"/><circle cx="19" cy="10" r="6" fill="var(--tom)"/></svg></i></div></nav>
+
+<section class="band soft" id="tldr">
+  <div class="wrap">
+    <span class="kick">the 30-second version</span>
+    <h2>Eight ideas worth stealing</h2>
+    <div class="tldr">
+      <a href="#split"><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="4" y="10" width="18" height="24" rx="3" fill="none" stroke="var(--ink)" stroke-width="2.5"/><path d="M26 22h6" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="3 3"/><circle cx="40" cy="40" r="5" fill="var(--tom)"/><rect x="34" y="12" width="12" height="12" rx="3" fill="var(--butter)"/></svg><b>Copy or build</b><span>Most decisions are copied. For the big ones, build up from facts.</span></a>
+      <a href="#why"><svg viewBox="0 0 52 52" aria-hidden="true"><text x="6" y="20" font-family="Caveat" font-weight="700" font-size="18" fill="var(--tom)">why?</text><text x="14" y="34" font-family="Caveat" font-weight="700" font-size="16" fill="var(--tom)">why?</text><rect x="4" y="42" width="44" height="6" rx="3" fill="var(--ink)"/></svg><b>Find the floor</b><span>Ask why until you hit evidence, or someone's say-so.</span></a>
+      <a href="#spectrum"><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="4" y="22" width="44" height="8" rx="4" fill="var(--steel)"/><rect x="4" y="22" width="30" height="8" rx="4" fill="var(--tom)"/><circle cx="34" cy="26" r="8" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"/></svg><b>Remixing isn't inventing</b><span>Creative cooks still start from a recipe. Chefs start from ingredients.</span></a>
+      <a href="#software"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="19" cy="32" r="14" fill="var(--teal)" opacity=".9"/><circle cx="33" cy="32" r="14" fill="var(--tom)" opacity=".85"/><circle cx="26" cy="8" r="5" fill="var(--butter)"/></svg><b>Your software is editable</b><span>Wants plus reality give goals. Strategy chases them. Loops keep it all current.</span></a>
+      <a href="#certainty"><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="4" y="30" width="12" height="18" rx="2" fill="var(--teal)"/><rect x="20" y="20" width="12" height="28" rx="2" fill="#57b894"/><rect x="36" y="8" width="12" height="40" rx="2" fill="var(--tom)"/></svg><b>Guesses aren't proofs</b><span>Everyday beliefs are hypotheses. Hold them firmly enough to act, loosely enough to drop.</span></a>
+      <a href="#install"><svg viewBox="0 0 52 52" aria-hidden="true"><ellipse cx="26" cy="38" rx="20" ry="8" fill="var(--steel)"/><path d="M12 36 q14 -30 28 0" fill="var(--tom)"/><path d="M20 20 l4 4 M30 16 l-2 6" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/></svg><b>Your code is inherited</b><span>Much of it was installed in childhood, for a world that has moved on.</span></a>
+      <a href="#tribes"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="20" cy="26" r="15" fill="var(--butter)"/><circle cx="34" cy="26" r="15" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="4 4"/></svg><b>Pick tribes on purpose</b><span>Who you are should choose your tribes, not the other way round.</span></a>
+      <a href="#fear"><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="4" y="16" width="28" height="20" rx="4" fill="var(--butter)"/><rect x="32" y="16" width="16" height="20" rx="4" fill="var(--tom)"/><circle cx="18" cy="26" r="4" fill="var(--ink)"/></svg><b>Most fear is miscalibrated</b><span>Embarrassment feels deadly. It almost never is. That's where growth lives.</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SPLIT ============ -->
+<section class="band" id="split">
+  <div class="wrap">
+    <span class="kick">the whole idea in one picture</span>
+    <h2>There are two ways to reach a conclusion</h2>
+    <p class="lede">The difference rarely shows on ordinary days. It shows at blank-page moments: a new decision, an empty whiteboard, a fork in your life. One person copies a conclusion. The other builds one.</p>
+    <div class="split">
+      <div class="ana">
+        <svg viewBox="0 0 400 160" aria-hidden="true">
+          <ellipse cx="200" cy="148" rx="180" ry="7" fill="var(--ink)" opacity=".1"/>
+          <rect x="30" y="62" width="190" height="82" rx="12" fill="#c9d3cf"/>
+          <rect x="30" y="114" width="190" height="30" rx="12" fill="#a9b6b1"/>
+          <rect x="34" y="64" width="182" height="5" rx="2.5" fill="#eef3f1"/>
+          <rect x="40" y="48" width="170" height="16" rx="5" fill="#8e9c97"/>
+          <rect x="44" y="70" width="96" height="36" rx="4" fill="#5f6d68"/>
+          <rect class="scan" x="46" y="72" width="8" height="32" rx="3" fill="#c8ffe6"/>
+          <rect x="150" y="78" width="58" height="24" rx="5" fill="#141414"/><circle class="blinkled" cx="162" cy="90" r="4" fill="#ff4d5f"/><rect x="172" y="86" width="28" height="8" rx="2" fill="#57b894"/>
+          <rect x="212" y="98" width="16" height="10" rx="2" fill="#141414"/>
+          <g transform="translate(78,6) rotate(-7) scale(.9,.55)"><rect width="56" height="70" rx="5" fill="#fff" stroke="#141414" stroke-width="2"/><rect width="56" height="13" rx="5" fill="#ffd15c" stroke="#141414" stroke-width="2"/><g stroke="#c9d3cf" stroke-width="3.5" stroke-linecap="round"><line x1="8" y1="27" x2="46" y2="27"/><line x1="8" y1="39" x2="40" y2="39"/><line x1="8" y1="51" x2="44" y2="51"/></g></g>
+          <g transform="translate(296,62) rotate(-9)"><rect width="56" height="70" rx="5" fill="#fff" stroke="#141414" stroke-width="2"/><rect width="56" height="13" rx="5" fill="#ffd15c" stroke="#141414" stroke-width="2"/><g stroke="#c9d3cf" stroke-width="3.5" stroke-linecap="round"><line x1="8" y1="27" x2="46" y2="27"/><line x1="8" y1="39" x2="40" y2="39"/><line x1="8" y1="51" x2="44" y2="51"/></g></g><g transform="translate(308,58) rotate(4)"><rect width="56" height="70" rx="5" fill="#fff" stroke="#141414" stroke-width="2"/><rect width="56" height="13" rx="5" fill="#ffd15c" stroke="#141414" stroke-width="2"/><g stroke="#c9d3cf" stroke-width="3.5" stroke-linecap="round"><line x1="8" y1="27" x2="46" y2="27"/><line x1="8" y1="39" x2="40" y2="39"/><line x1="8" y1="51" x2="44" y2="51"/></g></g><g transform="translate(318,54) rotate(-2)"><rect width="56" height="70" rx="5" fill="#fff" stroke="#141414" stroke-width="2"/><rect width="56" height="13" rx="5" fill="#ffd15c" stroke="#141414" stroke-width="2"/><g stroke="#c9d3cf" stroke-width="3.5" stroke-linecap="round"><line x1="8" y1="27" x2="46" y2="27"/><line x1="8" y1="39" x2="40" y2="39"/><line x1="8" y1="51" x2="44" y2="51"/></g></g>
+          <g class="eject"><g transform="translate(206,76) scale(.5)"><g transform="translate(0,0) rotate(0)"><rect width="56" height="70" rx="5" fill="#fff" stroke="#141414" stroke-width="2"/><rect width="56" height="13" rx="5" fill="#ffd15c" stroke="#141414" stroke-width="2"/><g stroke="#c9d3cf" stroke-width="3.5" stroke-linecap="round"><line x1="8" y1="27" x2="46" y2="27"/><line x1="8" y1="39" x2="40" y2="39"/><line x1="8" y1="51" x2="44" y2="51"/></g></g></g></g>
+          <text x="125" y="158" text-anchor="middle" font-family="Caveat" font-size="22" font-weight="700" fill="var(--mut)">copy, copy, copy</text>
+        </svg>
+        <h3>Reasoning by analogy</h3>
+        <p class="quote">“We do it this way because that's how it's done.”</p>
+        <p>You take an existing conclusion and reuse it, maybe with a tweak. It's fast and usually fine. Its ceiling is the original you're copying, and you inherit every hidden mistake in it.</p>
+      </div>
+      <div class="fp">
+        <svg viewBox="0 0 400 160" aria-hidden="true">
+          <ellipse cx="160" cy="150" rx="150" ry="6" fill="#000" opacity=".15"/>
+          <rect x="18" y="116" width="280" height="30" rx="14" fill="#e9b77a"/><rect x="18" y="132" width="280" height="14" rx="7" fill="#c98f52"/><rect x="26" y="117" width="264" height="4" rx="2" fill="#f6d6a8"/><circle cx="276" cy="128" r="5" fill="#c98f52"/>
+          <g class="rise"><circle cx="60" cy="104" r="15" fill="#ff4d5f" stroke="#fff" stroke-width="2"/><path d="M52 90 q8 -8 16 0 q-8 4 -16 0z" fill="#3f9a4d"/></g>
+          <g class="rise r2"><ellipse cx="124" cy="102" rx="11" ry="14" fill="#fff6e6"/><path d="M130 92 a11 14 0 0 1 2 18" stroke="#e8d8bb" stroke-width="3" fill="none"/></g>
+          <g class="rise r3"><rect x="182" y="92" width="20" height="24" rx="6" fill="#fff"/><rect x="182" y="86" width="20" height="9" rx="4" fill="#8e9c97"/></g>
+          <g class="rise r4"><path d="M246 116 Q248 96 244 82" stroke="#3f9a4d" stroke-width="3" fill="none"/><g fill="#57b894"><ellipse cx="239" cy="94" rx="6" ry="4" transform="rotate(-30 239 94)"/><ellipse cx="252" cy="100" rx="6" ry="4" transform="rotate(30 252 100)"/><ellipse cx="240" cy="106" rx="6" ry="4" transform="rotate(-30 240 106)"/><ellipse cx="245" cy="82" rx="4" ry="6"/></g></g>
+          <g stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".85"><path class="dash" d="M60 86 C80 50 230 40 300 40"/><path class="dash" d="M124 86 C140 60 240 52 300 50"/><path class="dash" d="M192 82 C200 66 270 60 300 60"/><path class="dash" d="M246 78 C260 72 284 70 300 70"/></g>
+          <g class="smil" fill="#ffd15c"><circle r="5"><animateMotion dur="2.4s" repeatCount="indefinite" path="M60 86 C80 50 230 40 300 40"/></circle><circle r="5"><animateMotion dur="2.4s" begin="-.6s" repeatCount="indefinite" path="M124 86 C140 60 240 52 300 50"/></circle><circle r="5"><animateMotion dur="2.4s" begin="-1.2s" repeatCount="indefinite" path="M192 82 C200 66 270 60 300 60"/></circle><circle r="5"><animateMotion dur="2.4s" begin="-1.8s" repeatCount="indefinite" path="M246 78 C260 72 284 70 300 70"/></circle></g>
+          <rect x="300" y="14" width="92" height="78" rx="8" fill="#12806a" stroke="#fff" stroke-width="2"/>
+          <g stroke="rgba(255,255,255,.22)" stroke-width="1"><line x1="300" y1="34" x2="392" y2="34"/><line x1="300" y1="54" x2="392" y2="54"/><line x1="300" y1="74" x2="392" y2="74"/><line x1="320" y1="14" x2="320" y2="92"/><line x1="340" y1="14" x2="340" y2="92"/><line x1="360" y1="14" x2="360" y2="92"/><line x1="380" y1="14" x2="380" y2="92"/></g>
+          <g stroke="#fff" stroke-width="2.5" fill="none" stroke-dasharray="5 4"><ellipse cx="346" cy="70" rx="32" ry="8"/><path d="M318 68 Q346 30 374 68"/></g>
+          <g class="pulse"><circle cx="388" cy="18" r="16" fill="#ffd15c" stroke="#141414" stroke-width="2"/><text x="388" y="25" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="20" fill="#141414">!</text></g>
+          <text x="346" y="112" text-anchor="middle" font-family="Caveat" font-size="20" font-weight="700" fill="#fff">your own plan</text>
+        </svg>
+        <h3>Reasoning from first principles</h3>
+        <p class="quote">“What do I actually know is true here?”</p>
+        <p>You break the question down to facts you can check, then build up to a conclusion and test it. It's slower and costs effort. It can reach answers nobody has written down yet.</p>
+      </div>
+    </div>
+    <p class="note mt">Neither is a personality type. Everyone does both, in different parts of life. The skill is noticing which one you're doing when it matters.</p>
+  </div>
+</section>
+
+<!-- ============ WHY GAME ============ -->
+<section class="band soft" id="why">
+  <div class="wrap">
+    <span class="kick">the diagnostic tool</span>
+    <h2>Keep asking why until you hit the floor</h2>
+    <p class="lede">Kids do this naturally, until an adult ends it with “because I said so.” Run it on your own beliefs. The floor tells you whether you're standing in a lab (evidence you can check) or a church (someone's say-so).</p>
+    <div class="tabs" role="group" aria-label="Pick a belief to test" id="wtabs"></div>
+    <div class="why">
+      <ol class="chain" id="chain"></ol>
+      <div class="stamp" id="stamp" aria-live="polite"></div>
+    </div>
+    <p class="note mt">A chain is only as strong as its weakest link. One “because they said so” anywhere in it, and everything above inherits the doubt.</p>
+  </div>
+</section>
+
+<!-- ============ SPECTRUM ============ -->
+<section class="band" id="spectrum">
+  <div class="wrap">
+    <span class="kick">it's a sliding scale</span>
+    <h2>Four ways to cook the same decision</h2>
+    <p class="lede">Even creative people are often still cooks: they remix an existing recipe. Only the chef starts from the raw ingredients. Pick a decision, then slide along the scale.</p>
+    <div class="tabs" role="group" aria-label="Pick a decision" id="dtabs"></div>
+    <div class="track">
+      <div class="hat" id="hat"><svg viewBox="0 0 40 34" aria-hidden="true"><rect x="8" y="22" width="24" height="11" rx="3" fill="#fff" stroke="var(--ink)" stroke-width="2"/><path d="M10 23 a8 8 0 0 1 2 -15 a9 9 0 0 1 16 0 a8 8 0 0 1 2 15z" fill="#fff" stroke="var(--ink)" stroke-width="2"/></svg></div>
+      <div class="bar"></div>
+      <label for="slide" class="note">Slide from strict cook to chef</label>
+      <input type="range" id="slide" min="0" max="3" step="1" value="3">
+    </div>
+    <div class="stations" id="stations"></div>
+    <p class="note mt">A chef isn't guaranteed a good dish. Building from scratch can produce something terrible. But it is the only route to something that didn't exist before.</p>
+  </div>
+</section>
+
+<!-- ============ STEPS ============ -->
+<section class="band tile">
+  <div class="wrap">
+    <span class="kick">what each one does at a new decision</span>
+    <h2>The cook looks it up. The chef switches on.</h2>
+    <p class="lede">Both run on autopilot most of the day, and that's fine: active reasoning burns energy, so save it for decisions that matter.</p>
+    <h3 class="mt">The cook's lookup order</h3>
+    <div class="lookup"><span>Trusted recipe book</span><i>→</i><span>Ask friends, adopt their answer</span><i>→</i><span>Conventional wisdom, the backstop</span></div>
+    <h3 class="mt">The chef's cycle</h3>
+    <svg class="scene2" viewBox="0 -18 900 448" role="img" aria-label="A chef stands at the centre of a conveyor loop with seven stations: notice, gather, check, build, guess, taste and save. A chef's hat travels round the loop, lighting each station in turn.">
+      <rect y="-18" width="900" height="448" fill="#ffffff"/>
+      <ellipse cx="450" cy="206" rx="330" ry="152" fill="none" stroke="#c9d3cf" stroke-width="22"/>
+      <ellipse class="dash" cx="450" cy="206" rx="330" ry="152" fill="none" stroke="#fff" stroke-width="3"/>
+      <ellipse cx="450" cy="206" rx="319" ry="141" fill="#e3f4ec"/>
+      <g transform="translate(0,24)">
+        <ellipse cx="450" cy="262" rx="70" ry="7" fill="#000" opacity=".1"/>
+        <rect x="370" y="220" width="160" height="40" rx="6" fill="#d7263d"/><rect x="370" y="214" width="160" height="10" rx="4" fill="#fff" stroke="#141414" stroke-width="1.5"/>
+        <path d="M410 216 C410 170 426 150 450 150 C474 150 490 170 490 216Z" fill="#fff" stroke="#141414" stroke-width="2"/>
+        <path d="M434 156 L450 170 L466 156" fill="none" stroke="#d7263d" stroke-width="6" stroke-linejoin="round"/>
+        <circle cx="450" cy="126" r="26" fill="#f1c59c"/><path d="M464 148 A26 26 0 0 0 476 120 A28 28 0 0 1 464 148Z" fill="#d9a57a"/>
+        <rect x="428" y="94" width="44" height="14" rx="3" fill="#fff" stroke="#141414" stroke-width="1.5"/><circle cx="434" cy="82" r="14" fill="#fff"/><circle cx="450" cy="74" r="17" fill="#fff"/><circle cx="466" cy="82" r="14" fill="#fff"/>
+        <g class="blink"><circle cx="442" cy="124" r="3.2" fill="#141414"/><circle cx="458" cy="124" r="3.2" fill="#141414"/></g>
+        <path d="M443 136 q7 5 14 0" stroke="#141414" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <g class="bob2"><path d="M410 190 L384 150" stroke="#fff" stroke-width="12" stroke-linecap="round"/><circle cx="382" cy="148" r="7" fill="#f1c59c"/><line x1="382" y1="148" x2="374" y2="118" stroke="#141414" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="373" cy="112" rx="7" ry="9" fill="#c9d3cf" stroke="#141414" stroke-width="2"/></g>
+        <rect x="396" y="230" width="108" height="24" rx="12" fill="#141414"/><circle class="blinkled" cx="412" cy="242" r="5" fill="#57b894"/><text x="458" y="247" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="12" fill="#fff">ACTIVE MODE</text>
+      </g>
+      <g transform="translate(120.0,206.0)"><circle class="badge b0" r="34" fill="#fff" stroke="#141414" stroke-width="3"/><circle cy="-5" r="12" fill="#ffd15c" stroke="#141414" stroke-width="2"/><rect x="-6" y="7" width="12" height="9" rx="2" fill="#8e9c97"/><g stroke="#d7263d" stroke-width="2.5" stroke-linecap="round"><line x1="-20" y1="-16" x2="-15" y2="-12"/><line x1="20" y1="-16" x2="15" y2="-12"/><line x1="0" y1="-26" x2="0" y2="-21"/></g></g><text x="120.0" y="268.0" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="24" fill="#141414">1 Notice</text><g transform="translate(244.2,87.2)"><circle class="badge b1" r="34" fill="#fff" stroke="#141414" stroke-width="3"/><path d="M-18 -2 H18 L13 16 H-13Z" fill="#c8693c" stroke="#141414" stroke-width="2"/><path d="M-12 -2 Q0 -22 12 -2" stroke="#141414" stroke-width="2.5" fill="none"/><circle cx="-6" cy="-5" r="6" fill="#d7263d"/><ellipse cx="6" cy="-5" rx="5" ry="6" fill="#fff6e6"/></g><text x="244.2" y="41.2" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="24" fill="#141414">2 Gather</text><g transform="translate(523.4,57.8)"><circle class="badge b2" r="34" fill="#fff" stroke="#141414" stroke-width="3"/><circle cx="-7" cy="0" r="13" fill="#12806a" opacity=".9"/><circle cx="7" cy="0" r="13" fill="#d7263d" opacity=".85"/></g><text x="523.4" y="11.8" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="24" fill="#141414">3 Check</text><g transform="translate(747.3,140.0)"><circle class="badge b3" r="34" fill="#fff" stroke="#141414" stroke-width="3"/><rect x="-20" y="2" width="40" height="12" rx="5" fill="#e9b77a" stroke="#141414" stroke-width="2"/><path d="M-6 -18 L10 -2 L4 2 L-10 -14Z" fill="#c9d3cf" stroke="#141414" stroke-width="1.5"/><rect x="-14" y="-22" width="8" height="8" rx="2" fill="#141414" transform="rotate(45 -10 -18)"/></g><text x="747.3" y="94.0" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="24" fill="#141414">4 Build</text><g transform="translate(747.3,272.0)"><circle class="badge b4" r="34" fill="#fff" stroke="#141414" stroke-width="3"/><path d="M-16 -4 H16 V10 Q16 16 10 16 H-10 Q-16 16 -16 10Z" fill="#8e9c97" stroke="#141414" stroke-width="2"/><rect x="-19" y="-7" width="38" height="5" rx="2" fill="#141414"/><text y="-12" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="16" fill="#d7263d">?</text></g><text x="747.3" y="334.0" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="24" fill="#141414">5 Guess</text><g transform="translate(523.4,354.2)"><circle class="badge b5" r="34" fill="#fff" stroke="#141414" stroke-width="3"/><ellipse cx="-6" cy="-6" rx="9" ry="7" fill="#c9d3cf" stroke="#141414" stroke-width="2"/><line x1="0" y1="-1" x2="16" y2="14" stroke="#141414" stroke-width="3.5" stroke-linecap="round"/><path d="M-8 6 q3 6 0 8 q-3 -2 0 -8z" fill="#d7263d"/></g><text x="523.4" y="416.2" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="24" fill="#141414">6 Taste</text><g transform="translate(244.2,324.8)"><circle class="badge b6" r="34" fill="#fff" stroke="#141414" stroke-width="3"/><path d="M-18 0 H18 V16 H-18Z" fill="#d7263d" stroke="#141414" stroke-width="2"/><g transform="rotate(-8)"><rect x="-10" y="-20" width="20" height="24" rx="2" fill="#fff" stroke="#141414" stroke-width="1.8"/><rect x="-10" y="-20" width="20" height="6" rx="2" fill="#ffd15c"/></g><rect x="-18" y="0" width="36" height="5" fill="#a81c2f"/></g><text x="244.2" y="386.8" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="24" fill="#141414">7 Save</text>
+      <g class="smil"><g><animateMotion dur="8.4s" repeatCount="indefinite" path="M120 206 A330 152 0 1 1 780 206 A330 152 0 1 1 120 206" keyPoints="0.0000;0.1162;0.2970;0.4516;0.5484;0.7030;0.8838;1.0000" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1" calcMode="linear"/>
+        <circle r="14" fill="#141414"/><rect x="-8" y="0" width="16" height="7" rx="2" fill="#fff"/><circle cx="-5" cy="-3" r="5" fill="#fff"/><circle cx="0" cy="-6" r="6" fill="#fff"/><circle cx="5" cy="-3" r="5" fill="#fff"/></g></g>
+    </svg>
+    <div class="steps">
+      <div><b>Notice</b>This is new. Turn off autopilot.</div>
+      <div><b>Gather</b>Look at the data you have. Go find what's missing.</div>
+      <div><b>Check</b>What do I want? What's true about the world right now?</div>
+      <div><b>Build</b>Assemble a reasoning path from those ingredients.</div>
+      <div><b>Guess</b>Land on a hypothesis. Expect it to be imperfect.</div>
+      <div><b>Taste</b>Test it against reality and adjust early.</div>
+      <div><b>Save</b>File it as your own recipe. Recheck it now and then.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SOFTWARE ============ -->
+<section class="band" id="software">
+  <div class="wrap">
+    <span class="kick">the brain as a computer</span>
+    <h2>Your hardware is fixed. Your software isn't.</h2>
+    <p class="lede">Hardware is the brain you were born with. Software is how you turn what you see into decisions. You can't swap the clay, but you decide what it gets shaped into. Here is a chef's decision software, built one step at a time. Tap any part to read about it.</p>
+    <div class="sw">
+      <div>
+      <svg viewBox="30 10 590 505" id="swsvg" aria-label="Diagram, built step by step: a Want circle and a Reality circle overlap to form the Goal pool. A goal rises out of the pool and sends power up into a Strategy box, which runs a test-and-adjust loop. Reflection and new-data loops keep the circles current, and red arrows check the goal against the pool.">
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="var(--ink)"/></marker>
+          <marker id="ahr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="var(--tom)"/></marker>
+          <marker id="aht" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="var(--teal)"/></marker>
+        </defs>
+        <g class="part" data-p="macro" data-s="7">
+          <path class="draw" d="M282 238 C220 260 214 300 236 330" stroke="var(--tom)" stroke-width="5" fill="none" marker-end="url(#ahr)"/>
+          <path class="draw" d="M358 238 C420 260 426 300 404 330" stroke="var(--tom)" stroke-width="5" fill="none" marker-end="url(#ahr)"/>
+          <text x="470" y="262" font-family="Caveat" font-weight="700" font-size="24" fill="var(--tom)">still in the pool?</text>
+        </g>
+        <g class="part" data-p="want" data-s="0">
+          <circle id="wantC" cx="250" cy="390" r="110" fill="var(--teal)" fill-opacity=".92"/>
+          <text x="196" y="400" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="24" fill="#fff">Want</text>
+          <text x="196" y="424" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="20" fill="rgba(255,255,255,.88)">what you'd change</text>
+        </g>
+        <g class="part" data-p="want" data-s="6">
+          <g class="spin rev"><circle cx="70" cy="440" r="26" fill="none" stroke="var(--teal)" stroke-width="3.5" stroke-dasharray="120 44" marker-end="url(#aht)"/></g>
+          <text x="70" y="492" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="21" fill="var(--ink)">reflect</text>
+        </g>
+        <g class="part" data-p="reality" data-s="1">
+          <circle id="realC" cx="390" cy="390" r="110" fill="var(--tom)" fill-opacity=".88"/>
+          <text x="446" y="400" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="24" fill="#fff">Reality</text>
+          <text x="446" y="424" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="20" fill="#fff">what's possible</text>
+        </g>
+        <g class="part" data-p="reality" data-s="6">
+          <g class="spin"><circle cx="572" cy="440" r="26" fill="none" stroke="var(--tom)" stroke-width="3.5" stroke-dasharray="120 44" marker-end="url(#ahr)"/></g>
+          <text x="572" y="492" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="21" fill="var(--ink)">new data</text>
+        </g>
+        <g class="part" data-p="pool" data-s="2">
+          <path d="M320 304 A110 110 0 0 1 320 476 A110 110 0 0 1 320 304Z" fill="#4b2140"/>
+          <text x="320" y="386" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="16" fill="#fff">Goal</text>
+          <text x="320" y="406" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="16" fill="#fff">pool</text>
+          <g fill="var(--butter)"><circle class="rise" cx="306" cy="432" r="5.5"/><circle class="rise r2" cx="332" cy="444" r="5.5"/><circle class="rise r3" cx="318" cy="354" r="5.5"/></g>
+        </g>
+        <g class="part" data-p="strategy" data-s="4">
+          <line class="dash" x1="320" y1="196" x2="320" y2="126" stroke="var(--ink)" stroke-width="3" marker-end="url(#ah)"/>
+          <g class="fly"><circle cx="312" cy="190" r="4.5" fill="var(--tom)"/><circle cx="328" cy="190" r="4.5" fill="var(--tom)"/><circle cx="312" cy="190" r="4.5" fill="var(--teal)"/><circle cx="328" cy="190" r="4.5" fill="var(--teal)"/><circle cx="320" cy="190" r="4.5" fill="var(--butter)" stroke="var(--ink)" stroke-width="1.5"/></g>
+          <rect x="190" y="20" width="260" height="96" rx="20" fill="var(--butter)" stroke="var(--ink)" stroke-width="2.5"/>
+          <text x="320" y="62" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="26" fill="#141414">Strategy</text>
+          <text x="320" y="90" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="22" fill="#141414">best use of your power</text>
+        </g>
+        <g class="part" data-p="strategy" data-s="5">
+          <g class="spin"><circle cx="510" cy="68" r="30" fill="none" stroke="var(--ink)" stroke-width="3.5" stroke-dasharray="150 40" marker-end="url(#ah)"/></g>
+          <text x="510" y="124" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="21" fill="var(--ink)">test, adjust</text>
+        </g>
+        <g class="part" data-p="goal" data-s="3" id="goalG">
+          <g class="gc"><g class="pulse"><circle cx="320" cy="226" r="30" fill="var(--tom)" stroke="var(--ink)" stroke-width="2.5"/><path d="M342 204 L362 184 M350 184 H362 V196" stroke="var(--ink)" stroke-width="4.5" fill="none" stroke-linecap="round"/></g>
+          <text x="320" y="233" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="16" fill="#fff">goal</text></g>
+        </g>
+      </svg>
+      <div class="storybar">
+        <div class="cap" id="cap" aria-live="polite"></div>
+        <div class="ctrl">
+          <button type="button" id="sPrev" aria-label="Previous step">←</button>
+          <button type="button" id="sPlay">Play the story</button>
+          <button type="button" id="sNext" aria-label="Next step">→</button>
+          <div class="dots" id="sDots" aria-hidden="true"></div>
+        </div>
+      </div>
+      </div>
+      <div class="panel" id="panel" aria-live="polite"></div>
+    </div>
+    <div class="tabs" role="group" aria-label="Parts of the software" id="ptabs"></div>
+  </div>
+</section>
+
+<!-- ============ MISTAKEN ============ -->
+<section class="band soft">
+  <div class="wrap">
+    <span class="kick">why chefs get misread</span>
+    <h2>What looks like genius is often just independence</h2>
+    <div class="grid c3 mt">
+      <div class="card"><svg class="ill" viewBox="0 0 200 110" aria-hidden="true"><circle cx="150" cy="54" r="40" fill="var(--butter)"/><circle cx="150" cy="54" r="32" fill="var(--card)"/><g stroke="var(--ink)" stroke-width="4" stroke-linecap="round"><line x1="150" y1="54" x2="150" y2="32"/><line x1="150" y1="54" x2="164" y2="62"/></g><text x="150" y="104" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="20" fill="var(--tom)">now</text><g class="bob"><rect x="18" y="38" width="30" height="34" rx="10" fill="var(--ink)"/><rect x="50" y="38" width="30" height="34" rx="10" fill="var(--ink)"/><rect x="44" y="46" width="10" height="14" fill="var(--ink)"/><circle cx="33" cy="55" r="9" fill="var(--teal)"/><circle cx="65" cy="55" r="9" fill="var(--teal)"/></g><path class="dash" d="M84 55 H108" stroke="var(--ink)" stroke-width="3"/></svg><h3>“Visionary”</h3><p>Conventional wisdom updates slowly. Someone looking straight at the present sees things the crowd hasn't been given permission to see yet. It looks like seeing the future. It's mostly seeing now.</p></div>
+      <div class="card"><svg class="ill" viewBox="0 0 200 110" aria-hidden="true"><path d="M100 18 V96 M70 100 h60" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><g class="bob2"><line x1="40" y1="44" x2="160" y2="28" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><path d="M22 46 q18 26 36 0z" fill="var(--tom)"/><path d="M142 30 q18 26 36 0z" fill="var(--butter)"/><text x="40" y="84" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="20" fill="var(--tom)">feels</text><text x="160" y="68" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="20" fill="var(--ink)">is</text></g><circle cx="100" cy="18" r="7" fill="var(--ink)"/></svg><h3>“Courageous”</h3><p>Courage is doing something dangerous. If you've calculated that the real risk is lower than everyone feels it is, the bold move is just arithmetic. Accurate risk reads as bravery to people who haven't done the sum.</p></div>
+      <div class="card"><svg class="ill" viewBox="0 0 200 110" aria-hidden="true"><g transform="rotate(-10 50 60)"><rect x="18" y="26" width="64" height="70" rx="6" fill="var(--steel)"/><rect x="18" y="26" width="10" height="70" fill="var(--ink)" opacity=".3"/><text x="54" y="58" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="10" fill="var(--ink)">GUIDE</text><path d="M30 104 L90 14" stroke="var(--tom)" stroke-width="6" stroke-linecap="round"/></g><g class="spin" style="animation-duration:14s"><circle cx="146" cy="56" r="36" fill="var(--card)" stroke="var(--ink)" stroke-width="4"/><path d="M146 28 l8 28 l-8 28 l-8 -28z" fill="var(--tom)"/><path d="M146 56 l8 0 l-8 28 l-8 -28z" fill="var(--steel)"/></g></svg><h3>“Original”</h3><p>Start from scratch and you'll end up somewhere unusual, even without being brilliant. Ask “what should this be?” instead of “how do we improve the current version?” and old assumptions drop out on their own.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CERTAINTY ============ -->
+<section class="band" id="certainty">
+  <div class="wrap">
+    <span class="kick">the same logic, three levels of certainty</span>
+    <h2>Life runs on hypotheses, not proofs</h2>
+    <p class="lede">Maths gets proofs. Science gets theories that hold until better evidence arrives. Ordinary life mostly gets educated guesses. Trouble starts when you treat a guess like a proof.</p>
+    <svg class="scene2" viewBox="0 0 900 300" role="img" aria-label="Three surfaces on a kitchen wall. A stone tablet carved with A equals B, labelled carved in stone, for maths. A whiteboard reading A equals B, with for now being added in red marker beside an eraser, labelled written in marker, for science. A chalkboard where A equals B, it seems, fades and gets rewritten, labelled written in chalk, for everyday life.">
+      <rect width="900" height="300" fill="#e3f4ec"/>
+      <rect y="244" width="900" height="56" fill="#cdeadb"/><rect y="244" width="900" height="4" fill="#b7dcc9"/>
+      <!-- stone -->
+      <ellipse cx="160" cy="246" rx="96" ry="6" fill="#000" opacity=".12"/>
+      <path d="M76 240 V94 Q76 46 160 46 Q244 46 244 94 V240Z" fill="#9aa3a0"/>
+      <path d="M210 52 Q244 64 244 94 V240 H222 V100 Q222 70 210 52Z" fill="#7d8784"/>
+      <path d="M84 236 V96 Q84 56 140 50" stroke="#c3cac7" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M100 210 l14 -10 l-6 -12 M196 74 l-10 12 l8 8" stroke="#7d8784" stroke-width="2.5" fill="none"/>
+      <text x="151" y="131" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="36" fill="#c6cdca">A = B</text>
+      <text x="150" y="129" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="36" fill="#5d6663">A = B</text>
+      <text x="151" y="173" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="17" fill="#c6cdca">FOREVER</text>
+      <text x="150" y="171" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="17" fill="#5d6663">FOREVER</text>
+      <g class="tap"><rect x="236" y="196" width="46" height="9" rx="4" fill="#8a5a2b" transform="rotate(-35 236 200)"/><rect x="262" y="166" width="16" height="28" rx="3" fill="#5f6d68" transform="rotate(-35 270 180)"/></g>
+      <g fill="#7d8784"><circle class="drop" cx="226" cy="204" r="3"/><circle class="drop" style="animation-delay:-.6s" cx="218" cy="210" r="2.5"/><circle class="drop" style="animation-delay:-1.2s" cx="230" cy="214" r="2"/></g>
+      <!-- whiteboard -->
+      <ellipse cx="450" cy="246" rx="120" ry="6" fill="#000" opacity=".1"/>
+      <rect x="326" y="48" width="248" height="166" rx="10" fill="#c9d3cf"/><rect x="336" y="58" width="228" height="146" rx="4" fill="#fff"/>
+      <path d="M340 62 L420 62 L348 120Z" fill="#f2f6f4"/>
+      <rect x="350" y="212" width="200" height="10" rx="3" fill="#a9b6b1"/><rect x="368" y="204" width="34" height="8" rx="3" fill="#12806a"/><rect x="410" y="204" width="34" height="8" rx="3" fill="#d7263d"/>
+      <line x1="398" y1="222" x2="388" y2="242" stroke="#8e9c97" stroke-width="5"/><line x1="502" y1="222" x2="512" y2="242" stroke="#8e9c97" stroke-width="5"/>
+      <text x="360" y="118" font-family="Caveat" font-weight="700" font-size="44" fill="#12806a">A = B</text>
+      <text class="write" x="470" y="116" font-family="Caveat" font-weight="700" font-size="30" fill="#d7263d">for now</text>
+      <text x="360" y="170" font-family="Caveat" font-weight="700" font-size="24" fill="#8e9c97">best theory so far</text>
+      <g class="bob"><rect x="512" y="140" width="40" height="20" rx="4" fill="#141414"/><rect x="512" y="156" width="40" height="7" rx="2" fill="#d9c3a5"/></g>
+      <!-- chalkboard -->
+      <ellipse cx="750" cy="246" rx="116" ry="6" fill="#000" opacity=".1"/>
+      <rect x="640" y="40" width="220" height="180" rx="10" fill="#b5793f"/><rect x="652" y="52" width="196" height="156" rx="4" fill="#263a35"/>
+      <ellipse cx="760" cy="160" rx="70" ry="22" fill="#fff" opacity=".07"/>
+      <g class="chalk"><text x="672" y="108" font-family="Caveat" font-weight="700" font-size="42" fill="#f2efe6">A = B ?</text>
+      <text x="676" y="150" font-family="Caveat" font-weight="700" font-size="26" fill="#f2efe6" opacity=".85">it seems...</text></g>
+      <text x="676" y="190" font-family="Caveat" font-weight="700" font-size="20" fill="#f2efe6" opacity=".45">(check again soon)</text>
+      <rect x="652" y="208" width="196" height="9" rx="3" fill="#8f5a2c"/><rect class="bob2" x="800" y="200" width="22" height="8" rx="3" fill="#fff"/>
+      <g fill="#f2efe6"><circle class="drop" cx="810" cy="212" r="2"/><circle class="drop" style="animation-delay:-.8s" cx="818" cy="214" r="1.6"/></g>
+      <!-- labels -->
+      <text x="160" y="282" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="26" fill="#141414">carved in stone</text>
+      <text x="450" y="282" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="26" fill="#141414">written in marker</text>
+      <text x="750" y="282" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="26" fill="#141414">written in chalk</text>
+    </svg>
+    <div class="ladder">
+      <div class="rung"><h3>Maths</h3><div class="lvl">Axioms. 100% true, forever.</div><div class="eq">Given A = B<br>Given B = C + D<br>So A = C + D</div><div class="cm">certainty<div><i style="width:100%"></i></div></div></div>
+      <div class="rung"><h3>Science</h3><div class="lvl">Theories. Strong, but revisable.</div><div class="eq">Given A = B <em>for now</em><br>Given B = C + D <em>for now</em><br>So A = C + D <em>for now</em></div><div class="cm">certainty<div><i style="width:88%;--k:.93;--t:5s"></i></div></div></div>
+      <div class="rung"><h3>Your life</h3><div class="lvl">Hypotheses. Built to be tested.</div><div class="eq">Given A = B <em>it seems</em><br>Given B = C + D <em>it seems</em><br>So A = C + D <em>based on what I know</em></div><div class="cm">certainty<div><i style="width:66%;--k:.7;--t:2.6s"></i></div></div></div>
+    </div>
+    <div class="grid c2 mt">
+      <div class="card"><h3>The warning sign</h3><p style="margin:0">If you feel proof-level certainty about something in everyday life, check where it came from. Either there's solid data behind it, or there's a hidden “because they said so.”</p></div>
+      <div class="card"><h3>Even good theories get zoomed in on</h3><p style="margin:0">Newton's gravity was treated as settled for two centuries, then Einstein showed it was an approximation that works at everyday scales. Holding beliefs loosely isn't weakness. It's how knowledge moves.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INSTALL ============ -->
+<section class="band soft" id="install">
+  <div class="wrap">
+    <span class="kick">where your software came from</span>
+    <h2>Most of it was installed before you could check it</h2>
+    <p class="lede">Your reasoning habits were coded by parents, teachers and the culture around you while the clay was soft. They gave you fish, not a rod: conclusions without the method that produced them. The clay hardens, but the old code keeps running.</p>
+    <svg class="scene2" viewBox="0 0 900 320" role="img" aria-label="A small clay figure on a spinning potter's wheel is shaped by three large hands labelled parents, teachers and culture. Fired figures sit on a shelf, and a glowing kiln stands to the right, labelled hardens with age.">
+      <rect width="900" height="320" fill="#e3f4ec"/>
+      <rect y="250" width="900" height="70" fill="#d9c3a5"/><g stroke="#c4a881" stroke-width="2"><line x1="0" y1="272" x2="900" y2="272"/><line x1="0" y1="296" x2="900" y2="296"/><line x1="140" y1="250" x2="120" y2="272"/><line x1="380" y1="272" x2="360" y2="296"/><line x1="660" y1="250" x2="640" y2="272"/></g>
+      <rect x="40" y="104" width="170" height="8" rx="3" fill="#141414"/>
+      <g fill="#8a4b2a"><circle cx="70" cy="70" r="11"/><rect x="58" y="80" width="24" height="24" rx="5"/><circle cx="124" cy="66" r="12"/><rect x="111" y="78" width="26" height="26" rx="4"/><circle cx="178" cy="68" r="11"/><rect x="166" y="78" width="24" height="26" rx="3"/></g>
+      <g fill="#6b3a20"><rect x="72" y="80" width="10" height="24"/><rect x="127" y="78" width="10" height="26"/><rect x="180" y="78" width="10" height="26"/></g>
+      <text x="125" y="44" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="22" fill="#141414">already fired</text>
+      <ellipse cx="450" cy="298" rx="96" ry="12" fill="#000" opacity=".13"/>
+      <rect x="424" y="256" width="52" height="40" fill="#5f6d68"/>
+      <ellipse cx="450" cy="256" rx="150" ry="22" fill="#8e9c97"/><ellipse cx="450" cy="249" rx="150" ry="22" fill="#c9d3cf"/>
+      <ellipse class="wheelspin" cx="450" cy="249" rx="120" ry="16" fill="none" stroke="#fff" stroke-width="3"/>
+      <ellipse cx="450" cy="248" rx="72" ry="11" fill="#a86c42"/>
+      <g class="squish">
+        <path d="M396 248 C390 208 408 188 428 182 L472 182 C492 188 510 208 504 248Z" fill="#c98a5a"/>
+        <path d="M472 182 C492 188 510 208 504 248 L484 248 C488 216 482 198 466 188Z" fill="#a86c42"/>
+        <circle cx="450" cy="150" r="34" fill="#c98a5a"/><path d="M470 124 A34 34 0 0 1 462 182 A36 36 0 0 0 470 124Z" fill="#a86c42"/>
+        <circle cx="438" cy="148" r="4.5" fill="#3b2414"/><circle cx="458" cy="148" r="4.5" fill="#3b2414"/><path d="M438 164 q10 7 20 0" stroke="#3b2414" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <ellipse cx="420" cy="214" rx="7" ry="5" fill="#a86c42"/><ellipse cx="478" cy="226" rx="6" ry="4" fill="#b87a4e"/>
+      </g>
+      <g transform="translate(344,224)"><g class="knead"><rect x="-150" y="-24" width="120" height="48" rx="12" fill="#12806a"/><rect x="-150" y="8" width="120" height="16" rx="8" fill="#000" opacity=".12"/><rect x="-40" y="-27" width="14" height="54" rx="4" fill="#fff"/><path d="M-28 -22 C4 -30 30 -22 40 -10 C46 -2 44 10 32 14 L-28 22Z" fill="#f1c59c"/><path d="M-28 10 L33 13 C24 20 4 22 -28 22Z" fill="#d9a57a"/><path d="M4 -24 C10 -42 30 -42 28 -28Z" fill="#f1c59c"/><g stroke="#d9a57a" stroke-width="2.5" stroke-linecap="round"><line x1="14" y1="-8" x2="34" y2="-6"/><line x1="12" y1="2" x2="34" y2="4"/></g></g></g>
+      <g transform="translate(556,220) scale(-1,1)"><g class="knead k2"><rect x="-150" y="-24" width="120" height="48" rx="12" fill="#d7263d"/><rect x="-150" y="8" width="120" height="16" rx="8" fill="#000" opacity=".12"/><rect x="-40" y="-27" width="14" height="54" rx="4" fill="#fff"/><path d="M-28 -22 C4 -30 30 -22 40 -10 C46 -2 44 10 32 14 L-28 22Z" fill="#f1c59c"/><path d="M-28 10 L33 13 C24 20 4 22 -28 22Z" fill="#d9a57a"/><path d="M4 -24 C10 -42 30 -42 28 -28Z" fill="#f1c59c"/><g stroke="#d9a57a" stroke-width="2.5" stroke-linecap="round"><line x1="14" y1="-8" x2="34" y2="-6"/><line x1="12" y1="2" x2="34" y2="4"/></g></g></g>
+      <g transform="translate(450,70) rotate(90)"><g class="knead k3"><rect x="-150" y="-24" width="120" height="48" rx="12" fill="#ffd15c"/><rect x="-150" y="8" width="120" height="16" rx="8" fill="#000" opacity=".12"/><rect x="-40" y="-27" width="14" height="54" rx="4" fill="#fff"/><path d="M-28 -22 C4 -30 30 -22 40 -10 C46 -2 44 10 32 14 L-28 22Z" fill="#f1c59c"/><path d="M-28 10 L33 13 C24 20 4 22 -28 22Z" fill="#d9a57a"/><path d="M4 -24 C10 -42 30 -42 28 -28Z" fill="#f1c59c"/><g stroke="#d9a57a" stroke-width="2.5" stroke-linecap="round"><line x1="14" y1="-8" x2="34" y2="-6"/><line x1="12" y1="2" x2="34" y2="4"/></g></g></g>
+      <text x="270" y="166" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="26" fill="#141414">parents</text>
+      <text x="630" y="160" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="26" fill="#141414">teachers</text>
+      <text x="530" y="40" font-family="Caveat" font-weight="700" font-size="26" fill="#141414">culture</text>
+      <text x="300" y="300" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="22" fill="#141414">you, age 5: still soft</text>
+      <g><rect x="822" y="84" width="18" height="44" fill="#8f3e22"/>
+        <g fill="#c9d3cf"><circle class="steam" cx="831" cy="70" r="9"/><circle class="steam d1" cx="836" cy="62" r="7"/><circle class="steam d2" cx="828" cy="66" r="8"/></g>
+        <path d="M736 250 V172 Q736 122 798 122 Q860 122 860 172 V250Z" fill="#b5532f"/><path d="M820 126 Q860 136 860 172 V250 H836 V176 Q836 146 820 126Z" fill="#8f3e22"/>
+        <g stroke="#8f3e22" stroke-width="2"><line x1="736" y1="170" x2="836" y2="170"/><line x1="736" y1="196" x2="836" y2="196"/><line x1="736" y1="222" x2="836" y2="222"/><line x1="770" y1="122" x2="770" y2="170"/><line x1="796" y1="170" x2="796" y2="196"/><line x1="760" y1="196" x2="760" y2="222"/><line x1="806" y1="222" x2="806" y2="250"/></g>
+        <rect x="764" y="182" width="56" height="48" rx="8" fill="#3a1a0d"/><rect class="flicker" x="770" y="194" width="44" height="32" rx="6" fill="#ffb347"/><path class="flicker" d="M780 226 q6 -20 12 -8 q4 -16 12 -2 q4 10 0 10z" fill="#ff6b2b"/>
+        <text x="798" y="300" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="22" fill="#141414">hardens with age</text></g>
+    </svg>
+    <div class="grid c2 mt">
+      <div class="card">
+        <h3>School sands creativity down</h3>
+        <p class="note" style="margin:6px 0 0">Share of people scoring “highly creative” on one creativity test, by age, as cited in the essay. Treat the exact numbers loosely.</p>
+        <div class="bars" id="bars"></div>
+        <p class="mt" style="margin-bottom:0">Schools were built to produce reliable workers for factories: colour inside the lines, find the one right answer. Creativity is a way of thinking more than a gift, and it can be trained out.</p>
+      </div>
+      <div class="card">
+        <h3>The telephone game of “because”</h3>
+        <p style="margin:6px 0 0">Ask why a rule exists and follow it back. Often the trail ends with someone dealing with a world that no longer exists.</p>
+        <div class="relay" id="relay"></div>
+        <p class="mt" style="margin-bottom:0">Career advice from someone shaped by hard times can leave you obeying fears from decades ago. Updating that inherited code is your job now. Nobody else will do it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRIBES ============ -->
+<section class="band tile" id="tribes">
+  <div class="wrap">
+    <span class="kick">dogma's favourite home</span>
+    <h2>Join tribes on purpose, not by default</h2>
+    <p class="lede">Dogma is a belief whose justification is “because [authority] says so.” It's a printed rulebook: not made for you, not open to edits. Tribes (religions, parties, fandoms, professions, families) are where dogma lives. Tribes aren't the problem. How you belong to one is.</p>
+    <div class="tabs" role="group" aria-label="Type of tribe membership" id="ttabs">
+      <button id="tc" aria-pressed="true">Conscious member</button><button id="tb" aria-pressed="false">Blind member</button>
+    </div>
+    <div class="tri">
+      <svg viewBox="0 0 460 320" aria-label="Two circles: you and the tribe. Conscious: you are a large circle overlapping the tribe. Blind: you shrink inside the tribe circle.">
+        <circle id="tribeC" cx="290" cy="160" r="110" fill="var(--glass)" stroke="var(--ink)" stroke-width="3" stroke-dasharray="8 8"/>
+        <g id="crowd" style="transform:translate(290px,160px)"><g class="spin" style="animation-duration:22s"><g fill="var(--ink)" opacity=".5"><g transform="translate(0,-84)"><g class="spin rev" style="animation-duration:22s"><circle cy="-6" r="6.5"/><path d="M-10 11 a10 9 0 0 1 20 0z"/></g></g><g transform="translate(73,-42)"><g class="spin rev" style="animation-duration:22s"><circle cy="-6" r="6.5"/><path d="M-10 11 a10 9 0 0 1 20 0z"/></g></g><g transform="translate(73,42)"><g class="spin rev" style="animation-duration:22s"><circle cy="-6" r="6.5"/><path d="M-10 11 a10 9 0 0 1 20 0z"/></g></g><g transform="translate(0,84)"><g class="spin rev" style="animation-duration:22s"><circle cy="-6" r="6.5"/><path d="M-10 11 a10 9 0 0 1 20 0z"/></g></g><g transform="translate(-73,42)"><g class="spin rev" style="animation-duration:22s"><circle cy="-6" r="6.5"/><path d="M-10 11 a10 9 0 0 1 20 0z"/></g></g><g transform="translate(-73,-42)"><g class="spin rev" style="animation-duration:22s"><circle cy="-6" r="6.5"/><path d="M-10 11 a10 9 0 0 1 20 0z"/></g></g></g></g></g>
+        <text x="350" y="60" font-family="Caveat" font-weight="700" font-size="26" fill="var(--ink)" id="tribeL">the tribe</text>
+        <circle id="meC" cx="170" cy="160" r="100" fill="var(--butter)" stroke="var(--ink)" stroke-width="3"/>
+        <g class="me" id="meFace" style="transform:translate(170px,160px)">
+          <circle cx="-16" cy="-8" r="6" fill="#1a1300"/><circle cx="16" cy="-8" r="6" fill="#1a1300"/>
+          <path d="M-14 18 Q0 28 14 18" stroke="#1a1300" stroke-width="4" fill="none" stroke-linecap="round"/>
+        </g>
+        <text x="70" y="300" font-family="Caveat" font-weight="700" font-size="26" fill="var(--tom)" id="meL">you</text>
+        <g id="them" opacity="0"><circle cx="404" cy="230" r="44" fill="#d7263d"/><circle cx="392" cy="224" r="4.5" fill="#fff"/><circle cx="416" cy="224" r="4.5" fill="#fff"/><path d="M384 214 l12 5 M424 214 l-12 5 M392 246 q12 -8 24 0" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M336 196 l16 6 l-8 8 l18 6" stroke="var(--ink)" stroke-width="4" fill="none" stroke-linejoin="round" class="pulse"/><text x="404" y="302" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="26" fill="var(--ink)">them</text></g>
+      </svg>
+      <div id="tdesc"></div>
+    </div>
+    <div class="test">
+      <div class="bubble"><b>The change-of-heart test</b>Tell your tribe you're starting to see the rival side's point on something it cares about.</div>
+      <div class="bubble"><b>Conscious tribe reacts</b>“Huh, why? Talk me through it.” Disagreement is allowed. You're still in.</div>
+      <div class="bubble" style="background:var(--tom);color:#fff"><b>Blind tribe reacts</b>Horror, anger, or the conversation shuts down. Your loyalty is now in question.</div>
+    </div>
+    <p class="note mt">Blind tribalism often looks open-minded from the inside. The test is how the tribe reacts when you change your mind, not how open you feel.</p>
+  </div>
+</section>
+
+<!-- ============ FEAR ============ -->
+<section class="band" id="fear">
+  <div class="wrap">
+    <span class="kick">misplaced fear</span>
+    <h2>Your fear alarm is calibrated for 50,000 years ago</h2>
+    <p class="lede">For our ancestors, being rejected by the tribe could mean death, so evolution wired embarrassment to feel like danger. Today most of what scares us sits in a zone where the worst case is survivable. That zone is where most growth happens. Toggle between how things feel and roughly how risky they are.</p>
+    <svg class="scene2" viewBox="0 0 900 300" role="img" aria-label="Left panel, 50,000 years ago: a cave-dweller runs from a sabre-tooth cat while an alarm bell rings overhead. Right panel, today: a nervous person grips a podium in front of an audience, and the same alarm bell rings.">
+      <rect width="440" height="300" fill="#f6e3c2"/><circle cx="380" cy="64" r="34" fill="#ffd15c"/><path d="M0 220 Q90 170 180 206 Q280 160 440 204 V300 H0Z" fill="#ecd1a2"/><rect y="250" width="440" height="50" fill="#e2c08e"/>
+      <g fill="#3f9a4d"><path d="M28 250 q6 -26 12 0z"/><path d="M40 250 q8 -34 16 0z"/><path d="M396 250 q6 -24 12 0z"/></g>
+      <g class="pounce"><ellipse cx="110" cy="262" rx="66" ry="6" fill="#000" opacity=".12"/>
+        <path d="M44 210 Q20 190 30 170" stroke="#e89a3c" stroke-width="9" fill="none" stroke-linecap="round"/>
+        <g fill="#c97a26"><rect x="62" y="224" width="14" height="34" rx="6"/><rect x="136" y="224" width="14" height="34" rx="6"/></g>
+        <ellipse cx="108" cy="214" rx="66" ry="30" fill="#e89a3c"/><path d="M60 226 Q108 250 160 228 Q140 242 108 244 Q76 244 60 226Z" fill="#c97a26"/>
+        <g stroke="#9a5a18" stroke-width="5" stroke-linecap="round"><path d="M86 188 l6 16"/><path d="M104 186 l4 18"/><path d="M122 188 l2 16"/></g>
+        <g fill="#e89a3c"><rect x="90" y="226" width="14" height="32" rx="6"/><rect x="152" y="222" width="14" height="36" rx="6"/></g>
+        <path d="M160 176 l6 -16 l10 14z M188 174 l8 -14 l6 16z" fill="#c97a26"/>
+        <circle cx="180" cy="196" r="27" fill="#e89a3c"/><ellipse cx="190" cy="206" rx="15" ry="10" fill="#f6c98a"/>
+        <path d="M172 188 l10 4" stroke="#141414" stroke-width="3.5" stroke-linecap="round"/><circle cx="194" cy="200" r="3.5" fill="#141414"/>
+        <path d="M182 214 l3 22 l5 -21z M196 212 l3 18 l4 -17z" fill="#fff" stroke="#141414" stroke-width="1.5"/></g>
+      <g class="run"><ellipse cx="290" cy="262" rx="34" ry="5" fill="#000" opacity=".12"/>
+        <g stroke="#f1c59c" stroke-width="12" stroke-linecap="round"><path d="M280 220 L262 254"/><path d="M296 220 L320 248"/><path d="M266 180 L244 150"/><path d="M312 180 L334 148"/></g>
+        <path d="M262 172 Q288 160 314 174 L320 224 L312 216 L304 226 L296 216 L288 226 L280 216 L272 226 L264 216 L258 224Z" fill="#8b5a2b"/>
+        <circle cx="290" cy="140" r="24" fill="#f1c59c"/><path d="M266 136 l6 -18 l8 12 l6 -16 l8 14 l8 -14 l4 16 l8 -10 l-2 18Z" fill="#3b2414"/>
+        <circle cx="282" cy="142" r="6" fill="#fff"/><circle cx="298" cy="142" r="6" fill="#fff"/><circle cx="283" cy="143" r="2.5" fill="#141414"/><circle cx="299" cy="143" r="2.5" fill="#141414"/><ellipse cx="291" cy="156" rx="5" ry="6" fill="#141414"/>
+        <g stroke="#141414" stroke-width="3" stroke-linecap="round" opacity=".5"><line x1="226" y1="176" x2="244" y2="176"/><line x1="220" y1="196" x2="244" y2="196"/><line x1="228" y1="216" x2="250" y2="216"/></g></g>
+      <g class="ring"><path d="M272 92 Q272 60 290 60 Q308 60 308 92 L314 98 L266 98Z" fill="#d7263d" stroke="#141414" stroke-width="2.5"/><circle cx="290" cy="103" r="5" fill="#141414"/></g>
+      <g stroke="#d7263d" stroke-width="3" fill="none" stroke-linecap="round"><path d="M254 66 q-8 12 0 24"/><path d="M326 66 q8 12 0 24"/></g>
+      <text x="24" y="44" font-family="Caveat" font-weight="700" font-size="28" fill="#141414">50,000 years ago</text>
+      <text x="24" y="70" font-family="Caveat" font-weight="700" font-size="21" fill="#6b4a2b">risk: you get eaten</text>
+      <rect x="460" width="440" height="300" fill="#dff3ea"/>
+      <polygon points="842,0 878,0 772,280 628,280" fill="#fff" opacity=".55"/>
+      <g fill="#2c3e38"><circle cx="490" cy="292" r="20"/><circle cx="540" cy="296" r="22"/><circle cx="592" cy="290" r="19"/><circle cx="806" cy="294" r="21"/><circle cx="856" cy="290" r="19"/></g>
+      <g fill="#5b3a26"><path d="M470 286 a20 20 0 0 1 40 0z"/><path d="M572 284 a19 19 0 0 1 38 0z"/><path d="M836 284 a19 19 0 0 1 38 0z"/></g>
+      <path d="M648 160 Q650 128 700 128 Q750 128 752 160 L760 214 H640Z" fill="#fff" stroke="#141414" stroke-width="2"/><path d="M694 132 L700 186 L706 132Z" fill="#d7263d"/>
+      <circle cx="700" cy="110" r="25" fill="#f1c59c"/><path d="M675 104 Q680 82 700 84 Q722 84 724 102 Q712 92 690 96Z" fill="#3b2414"/>
+      <circle cx="691" cy="110" r="6" fill="#fff"/><circle cx="709" cy="110" r="6" fill="#fff"/><circle cx="691" cy="111" r="2.5" fill="#141414"/><circle cx="709" cy="111" r="2.5" fill="#141414"/><path d="M688 124 q4 -4 8 0 q4 4 8 0 q4 -4 8 0" stroke="#141414" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path class="drop" d="M728 96 q5 8 0 12 q-5 -4 0 -12z" fill="#6cc3ff"/><path class="drop" style="animation-delay:-.9s" d="M672 100 q5 8 0 12 q-5 -4 0 -12z" fill="#6cc3ff"/>
+      <ellipse cx="700" cy="280" rx="76" ry="5" fill="#000" opacity=".12"/>
+      <path d="M636 276 L650 196 H750 L764 276Z" fill="#d7263d"/><path d="M730 196 H750 L764 276 H742Z" fill="#a81c2f"/><rect x="640" y="190" width="120" height="10" rx="3" fill="#141414"/><circle cx="700" cy="234" r="14" fill="#ffd15c" stroke="#141414" stroke-width="2"/>
+      <g fill="#f1c59c"><ellipse cx="660" cy="192" rx="11" ry="8"/><ellipse cx="740" cy="192" rx="11" ry="8"/></g>
+      <path d="M716 190 L728 160" stroke="#141414" stroke-width="3"/><rect x="722" y="148" width="12" height="18" rx="6" fill="#141414" transform="rotate(20 728 157)"/>
+      <g class="ring"><path d="M682 42 Q682 10 700 10 Q718 10 718 42 L724 48 L676 48Z" fill="#d7263d" stroke="#141414" stroke-width="2.5"/><circle cx="700" cy="53" r="5" fill="#141414"/></g>
+      <g stroke="#d7263d" stroke-width="3" fill="none" stroke-linecap="round"><path d="M664 16 q-8 12 0 24"/><path d="M736 16 q8 12 0 24"/></g>
+      <text x="484" y="150" font-family="Caveat" font-weight="700" font-size="28" fill="#141414">today</text>
+      <text x="484" y="176" font-family="Caveat" font-weight="700" font-size="21" fill="#12806a">risk: a few</text><text x="484" y="198" font-family="Caveat" font-weight="700" font-size="21" fill="#12806a">awkward minutes</text>
+      <path d="M330 30 Q450 -6 660 26" stroke="#141414" stroke-width="2.5" fill="none" stroke-dasharray="6 6"/>
+      <text x="450" y="30" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="24" fill="#141414" stroke="#fff" stroke-width="6" paint-order="stroke">same alarm</text>
+    </svg>
+    <div class="tabs" role="group" aria-label="Fear scale view" id="ftabs">
+      <button id="ff" aria-pressed="true">How it feels</button><button id="fr" aria-pressed="false">How risky it is</button>
+    </div>
+    <div class="scale" id="scale">
+      <div class="zone lab"><div>Chef lab<small>Uncomfortable, survivable</small></div></div>
+      <div class="zone dz"><div style="text-align:right">Actually dangerous<small>Chefs avoid this too</small></div></div>
+    </div>
+    <div class="axis"><span>harmless</span><span>deadly</span></div>
+    <p class="note">Placements are illustrative, not measured.</p>
+  </div>
+</section>
+
+<!-- ============ EMPEROR ============ -->
+<section class="band soft" id="emperor">
+  <div class="wrap">
+    <span class="kick">how to become a chef</span>
+    <h2>The emperor's new clothes, with four onlookers</h2>
+    <p class="lede">In the fable, the crowd praises clothes that don't exist until a child says the emperor is naked. Most of us play all four of these roles, each in a different part of life. Three realisations move you along.</p>
+    <svg class="scene" viewBox="0 0 900 330" role="img" aria-label="An emperor in a crown and polka-dot boxers parades on a red carpet. Four onlookers watch: one beams and claps, one sweats and glances sideways, one covers their mouth, and a child points and shouts.">
+      <defs><pattern id="chk2" width="30" height="30" patternUnits="userSpaceOnUse"><rect width="30" height="30" fill="#fff"/><rect width="15" height="15" fill="#141414"/><rect x="15" y="15" width="15" height="15" fill="#141414"/></pattern></defs><rect x="0" y="250" width="900" height="80" fill="url(#chk2)"/>
+      <path d="M260 330 L360 250 H560 L660 330Z" fill="#d7263d"/><path d="M300 330 L380 250 H392 L318 330Z M600 330 L528 250 H540 L618 330Z" fill="#ffd15c" opacity=".8"/>
+      <g fill="rgba(255,255,255,.4)"><rect x="40" y="40" width="40" height="210"/><rect x="820" y="40" width="40" height="210"/></g>
+      <path d="M20 40 Q120 90 220 40 Q320 90 420 40 Q520 90 620 40 Q720 90 820 40 Q860 64 900 40 V0 H0 V40Z" fill="#d7263d"/>
+      <!-- emperor -->
+      <g class="walk">
+        <path d="M410 250 l6 -46 M490 250 l-6 -46" stroke="#f1c59c" stroke-width="14" stroke-linecap="round"/>
+        <ellipse cx="450" cy="160" rx="52" ry="60" fill="#f1c59c"/>
+        <path d="M482 120 A52 60 0 0 1 482 200 A60 60 0 0 0 482 120Z" fill="#d9a57a"/>
+        <path d="M400 176 Q450 166 500 176 L498 214 L452 222 L448 214 L402 214Z" fill="#fff"/>
+        <g fill="#d7263d"><circle cx="420" cy="190" r="5"/><circle cx="446" cy="200" r="5"/><circle cx="474" cy="188" r="5"/><circle cx="488" cy="204" r="5"/><circle cx="430" cy="208" r="4"/></g>
+        <path d="M402 140 C380 120 372 104 380 92 M498 140 C520 120 528 104 520 92" stroke="#f1c59c" stroke-width="14" fill="none" stroke-linecap="round"/>
+        <circle cx="450" cy="76" r="30" fill="#f1c59c"/>
+        <path d="M424 54 L428 30 L440 44 L450 26 L460 44 L472 30 L476 54Z" fill="#ffd15c"/><circle cx="450" cy="40" r="4" fill="#d7263d"/>
+        <path d="M434 74 h10 M456 74 h10" stroke="#0f1630" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M440 90 q10 6 20 0" stroke="#0f1630" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <text x="550" y="84" font-family="Caveat" font-weight="700" font-size="22" fill="var(--ink)">“exquisite fabric”</text>
+      </g>
+      <!-- 1 proud -->
+      <g><path d="M60 330 C60 270 76 250 110 250 C144 250 160 270 160 330Z" fill="#c9d1e6"/><circle cx="110" cy="214" r="30" fill="#f1c59c"/><path d="M98 208 l4 -5 l4 5 M114 208 l4 -5 l4 5" stroke="#d7263d" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M98 224 q12 12 24 0" stroke="#0f1630" stroke-width="3" fill="none" stroke-linecap="round"/><g class="clap"><ellipse cx="146" cy="262" rx="10" ry="14" fill="#f1c59c"/></g><ellipse cx="160" cy="268" rx="10" ry="14" fill="#f1c59c"/><text x="110" y="168" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="24" fill="var(--ink)">1 sees it</text></g>
+      <!-- 2 insecure -->
+      <g><path d="M200 330 C200 274 214 256 246 256 C278 256 292 274 292 330Z" fill="#c9d1e6"/><circle cx="246" cy="222" r="28" fill="#f1c59c"/><circle cx="236" cy="220" r="3.5" fill="#0f1630"/><circle cx="250" cy="220" r="3.5" fill="#0f1630"/><path d="M236 236 q10 -5 20 0" stroke="#0f1630" stroke-width="3" fill="none" stroke-linecap="round"/><path class="drop" d="M272 200 q5 8 0 12 q-5 -4 0 -12z" fill="#9ed2ff"/><text x="246" y="176" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="24" fill="var(--ink)">2 pretends</text></g>
+      <!-- 3 silent -->
+      <g><path d="M610 330 C610 274 624 256 656 256 C688 256 702 274 702 330Z" fill="#c9d1e6"/><circle cx="656" cy="222" r="28" fill="#f1c59c"/><path d="M644 218 h8 M660 218 h8" stroke="#0f1630" stroke-width="3" stroke-linecap="round"/><ellipse cx="656" cy="238" rx="16" ry="10" fill="#f1c59c" stroke="#d9a57a" stroke-width="3"/><text x="656" y="176" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="24" fill="var(--ink)">3 stays quiet</text></g>
+      <!-- 4 kid -->
+      <g><path d="M748 330 C748 290 760 276 784 276 C808 276 820 290 820 330Z" fill="#fff"/><circle cx="784" cy="248" r="24" fill="#f1c59c"/><circle cx="776" cy="244" r="3.5" fill="#0f1630"/><circle cx="790" cy="244" r="3.5" fill="#0f1630"/><ellipse cx="783" cy="258" rx="6" ry="5" fill="#0f1630"/><g class="point"><path d="M756 296 L700 272" stroke="#fff" stroke-width="11" stroke-linecap="round"/><circle cx="698" cy="271" r="6" fill="#f1c59c"/></g><g class="bob"><rect x="688" y="92" width="206" height="56" rx="16" fill="#fff"/><path d="M780 146 l6 18 l12 -18z" fill="#fff"/><text x="791" y="127" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="21" fill="#d7263d">He's not wearing anything!</text></g><text x="852" y="236" text-anchor="middle" font-family="Caveat" font-weight="700" font-size="24" fill="var(--ink)">4 says it</text></g>
+    </svg>
+    <div class="emp" id="emp"></div>
+    <div class="blk">
+      <div class="card">
+        <h3>Blocker one: misplaced fear</h3>
+        <p>Step three is the hard one, because the fear alarm (see above) screams at social risk. The way out is a catch-22: you only learn failure is survivable by failing. So lose respect for the fear by defying it in small ways and noticing nothing bad happens.</p>
+        <p style="margin:0">Try this: picture life as a game where the only real limits are the law and not hurting people. What would you do differently? Most of that list is in the chef lab.</p>
+      </div>
+      <div class="card">
+        <h3>Blocker two: misplaced identity</h3>
+        <p>If your beliefs and choices are your identity, feedback feels like an insult and failure feels like a verdict on you. Separate the two.</p>
+        <div class="sx">
+          <svg viewBox="0 0 92 92" aria-hidden="true"><path d="M34 14 h24 M38 14 v24 L18 72 a8 8 0 0 0 7 12 h42 a8 8 0 0 0 7 -12 L54 38 V14" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linejoin="round"/><path d="M24 64 h44 l6 10 a4 4 0 0 1 -4 6 H22 a4 4 0 0 1 -4 -6z" fill="var(--tom)"/><circle class="rise" cx="40" cy="56" r="4" fill="var(--tom)"/><circle class="rise r2" cx="52" cy="50" r="3" fill="var(--tom)"/></svg>
+          <p style="margin:0"><b>Be the scientist, not the experiment.</b> A scientist expects most experiments to fail and wants the negative results. Ask: “Am I trapped in my own history?”</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KIT ============ -->
+<section class="band" id="kit">
+  <div class="wrap">
+    <span class="kick">pin this somewhere</span>
+    <h2>The chef's field guide</h2>
+    <p class="lede">You won't become a full-time chef, and you shouldn't try: autopilot exists for a reason. Aim to catch yourself cooking when the decision is big. Tick off the moves you've tried this month.</p>
+    <ul class="kit" id="kitlist"></ul>
+    <div class="progress"><span id="pc">0 of 10 tried</span><div class="pt"><div class="pf" id="pf"></div></div><button id="reset" type="button">Clear</button></div>
+    <h3 class="mt" style="font-size:clamp(26px,3vw,34px)">Map your own kitchen</h3>
+    <p class="lede" style="margin-top:8px">Everyone is a chef somewhere and a cook almost everywhere else. Rate how you actually make decisions in each area.</p>
+    <div class="kitchen">
+      <div><div class="areas" id="areas"></div><p class="note" id="sample" style="margin-top:12px">These start as example ratings. Change them to yours; they stay in this browser only.</p></div>
+      <div class="verdict" id="verdict" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band tile final">
+  <div class="wrap">
+    <span class="kick">the one question to keep</span>
+    <svg class="lens" viewBox="0 0 150 150" aria-hidden="true"><line x1="100" y1="100" x2="140" y2="140" stroke="var(--ink)" stroke-width="14" stroke-linecap="round"/><circle cx="62" cy="62" r="50" fill="rgba(255,255,255,.16)" stroke="var(--ink)" stroke-width="10"/><path d="M34 46 a32 32 0 0 1 22 -18" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
+    <h2>What's really going on here?</h2>
+    <p class="lede">Remember three things: you have software, not just hardware. Reasoning is a skill you get better at with practice. And the cook and the chef both live in you, so notice which one is making the call.</p>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap">Ideas from Tim Urban, <a href="https://waitbutwhy.com/2015/11/the-cook-and-the-chef-musks-secret-sauce.html">“The Cook and the Chef: Musk's Secret Sauce”</a>, Wait But Why, November 2015. Condensed and paraphrased, with illustrations and examples redrawn for this page.</div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let store={};
+try{store=JSON.parse(localStorage.getItem('cookchef')||'{}')||{}}catch(e){store={}}
+const save=()=>{try{localStorage.setItem('cookchef',JSON.stringify(store))}catch(e){}};
+
+/* ---------- WHY GAME ---------- */
+const beliefs=[
+ {k:'career',t:'“I should become a lawyer”',chain:['I should become a lawyer.','It\u2019s a safe, respectable career.','Safety matters more than doing what I\u2019m drawn to.','My parents always said art doesn\u2019t pay.','Their parents grew up in hard times and drilled it into them.'],floor:'church',verdict:'Because someone said so, a long time ago, in a different world.',fix:'Chef move: rebuild it. What do I actually want? What does the job market look like today, for people like me?'},
+ {k:'umbrella',t:'“I should take an umbrella”',chain:['I should take an umbrella.','It will probably rain this afternoon.','The forecast says 80% and there\u2019s a front on the radar.','Forecasts at that level are usually right, and I can see the clouds.'],floor:'lab',verdict:'The floor is evidence you can check, and you\u2019d update if it changed.',fix:'Good to keep on autopilot. Re-check if the evidence changes.'},
+ {k:'price',t:'“This has to cost that much”',chain:['This product has to cost what it costs.','It\u2019s always been expensive.','Every company in the industry charges about the same.','That\u2019s just what the market says it\u2019s worth.'],floor:'church',verdict:'The floor is convention. Nobody in the chain checked the parts.',fix:'Chef move: what is it made of? What do those raw parts cost? Where does the rest of the price actually go?'},
+ {k:'tribe',t:'“The other side is wrong about this”',chain:['The other side is wrong about this.','Everyone I respect thinks so.','People like us just don\u2019t believe that stuff.','Questioning it would be disloyal.'],floor:'church',verdict:'The floor is the tribe. The belief came bundled with membership.',fix:'Chef move: state the other side\u2019s best argument in a way they\u2019d sign off on. Then decide.'}
+];
+let bi=store.bi??0;
+function renderWhy(){
+  $('wtabs').innerHTML=beliefs.map((b,i)=>`<button data-i="${i}" aria-pressed="${i===bi}">${esc(b.t)}</button>`).join('');
+  const b=beliefs[bi];
+  $('chain').innerHTML=b.chain.map((c,i)=>`<li class="${i===b.chain.length-1?'floor':''}" style="animation-delay:${i*0.22}s">${esc(c)}</li>`).join('');
+  const lab=b.floor==='lab';
+  const icon=lab?`<svg viewBox="0 0 110 110" aria-hidden="true"><path d="M42 14 h26 M46 14 v30 L22 86 a8 8 0 0 0 7 12 h52 a8 8 0 0 0 7 -12 L64 44 V14" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M30 76 h50 l7 12 a4 4 0 0 1 -4 6 H27 a4 4 0 0 1 -4 -6z" fill="#ffd15c"/><circle class="rise" cx="48" cy="66" r="5" fill="#ffd15c"/><circle class="rise r2" cx="62" cy="58" r="4" fill="#ffd15c"/></svg>`
+   :`<svg viewBox="0 0 110 110" aria-hidden="true"><path d="M55 8 v22 M45 18 h20" stroke="#1a1300" stroke-width="5" stroke-linecap="round"/><path d="M20 100 V58 L55 32 L90 58 V100Z" fill="none" stroke="#1a1300" stroke-width="5" stroke-linejoin="round"/><path d="M44 100 V76 a11 11 0 0 1 22 0 V100" fill="#1a1300"/></svg>`;
+  $('stamp').className='stamp '+b.floor;$('stamp').style.setProperty('--d',(b.chain.length*0.22+.45)+'s');
+  $('stamp').innerHTML=`<div>${icon}<div class="big">${lab?'Lab':'Church'}</div><p>${esc(b.verdict)}</p><p class="fix">${esc(b.fix)}</p></div>`;
+}
+$('wtabs').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;bi=+t.dataset.i;store.bi=bi;save();renderWhy()});
+renderWhy();
+
+/* ---------- SPECTRUM ---------- */
+const levels=[
+ {n:'Strict cook',d:'Follows the recipe to the letter.'},
+ {n:'Confident cook',d:'Knows the recipe well enough to adjust it.'},
+ {n:'Innovator cook',d:'Mashes recipes into something new-ish.'},
+ {n:'Chef',d:'Starts from raw ingredients and reasons up.'}
+];
+const domains=[
+ {k:'Dinner',ex:['Makes the lasagne exactly as written.','Adds extra garlic and swaps the cheese because they know the dish.','Invents a lasagne-taco hybrid. Still two existing recipes underneath.','Asks what flavours and textures they want, then works out a dish from what\u2019s in season.']},
+ {k:'Career',ex:['Takes the path their parents mapped out.','Takes the standard path but negotiates their own terms.','Combines two standard paths into an unusual hybrid role.','Starts from what they want and what\u2019s possible now, then designs a path that may not have a name.']},
+ {k:'Product',ex:['Copies the market leader\u2019s feature list.','Copies it, then polishes the parts customers complain about.','Combines features from two categories into a new combo.','Asks what the thing should be for the person using it, and lets the old assumptions fall away.']},
+ {k:'Travel',ex:['Follows the guidebook\u2019s top ten.','Uses the guidebook but skips what doesn\u2019t appeal.','Mixes two guidebooks\u2019 itineraries into something unusual.','Leaves the guidebook at home and decides by asking people and following curiosity.']}
+];
+let di=store.di??0, li=store.li??3;
+const icons=[
+ `<svg viewBox="0 0 200 86"><rect x="16" y="10" width="54" height="66" rx="6" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"/><g stroke="var(--steel)" stroke-width="4" stroke-linecap="round"><line x1="26" y1="28" x2="60" y2="28"/><line x1="26" y1="42" x2="54" y2="42"/><line x1="26" y1="56" x2="58" y2="56"/></g><path class="dash" d="M78 44 H118" stroke="var(--ink)" stroke-width="3"/><ellipse cx="156" cy="56" rx="34" ry="10" fill="var(--steel)"/><path d="M128 54 Q156 22 184 54" fill="var(--tom)"/></svg>`,
+ `<svg viewBox="0 0 200 86"><rect x="16" y="10" width="54" height="66" rx="6" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5" opacity=".55"/><g stroke="var(--steel)" stroke-width="4" stroke-linecap="round" opacity=".55"><line x1="26" y1="28" x2="60" y2="28"/><line x1="26" y1="42" x2="54" y2="42"/></g><path d="M40 56 l8 8 l14 -18" stroke="var(--tom)" stroke-width="4" fill="none" stroke-linecap="round"/><path class="dash" d="M78 44 H118" stroke="var(--ink)" stroke-width="3"/><ellipse cx="156" cy="56" rx="34" ry="10" fill="var(--steel)"/><path d="M128 54 Q156 22 184 54" fill="var(--tom)"/><circle class="sparkle" cx="170" cy="30" r="6" fill="var(--butter)"/></svg>`,
+ `<svg viewBox="0 0 200 86"><rect x="10" y="8" width="44" height="54" rx="6" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5" transform="rotate(-8 32 35)"/><rect x="40" y="22" width="44" height="54" rx="6" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5" transform="rotate(8 62 49)"/><path class="dash" d="M92 44 H124" stroke="var(--ink)" stroke-width="3"/><ellipse cx="160" cy="58" rx="32" ry="10" fill="var(--steel)"/><path d="M132 56 Q146 26 160 56" fill="var(--tom)"/><path d="M160 56 Q174 26 188 56" fill="var(--butter)"/></svg>`,
+ `<svg viewBox="0 0 200 86"><g><circle class="rise" cx="22" cy="64" r="10" fill="var(--tom)"/><rect class="rise r2" x="40" y="54" width="18" height="18" rx="3" fill="var(--butter)"/><path class="rise r3" d="M66 74 l11 -20 l11 20z" fill="var(--teal)"/></g><g stroke="var(--ink)" stroke-width="2.5" fill="none"><path class="dash" d="M22 52 C40 20 110 18 130 30"/><path class="dash" d="M50 50 C70 28 110 26 130 36"/><path class="dash" d="M77 52 C96 38 116 36 130 42"/></g><g class="pulse"><ellipse cx="164" cy="58" rx="32" ry="10" fill="var(--steel)"/><path d="M136 56 L150 26 L164 44 L178 22 L192 56Z" fill="var(--tom)"/></g></svg>`
+];
+function renderSpec(){
+  $('dtabs').innerHTML=domains.map((d,i)=>`<button data-i="${i}" aria-pressed="${i===di}">${esc(d.k)}</button>`).join('');
+  $('stations').innerHTML=levels.map((l,i)=>`<div class="st ${i===li?'on':''}" data-i="${i}">${icons[i]}<h3>${esc(l.n)}</h3><div class="note">${esc(l.d)}</div><p class="ex">${esc(domains[di].ex[i])}</p></div>`).join('');
+  $('slide').value=li;$('hat').style.left=`calc(${li/3} * (100% - 40px) + 20px)`;
+}
+$('dtabs').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;di=+t.dataset.i;store.di=di;save();renderSpec()});
+$('stations').addEventListener('click',e=>{const t=e.target.closest('.st');if(!t)return;li=+t.dataset.i;store.li=li;save();renderSpec()});
+$('slide').addEventListener('input',e=>{li=+e.target.value;store.li=li;save();renderSpec()});
+renderSpec();
+
+/* ---------- SOFTWARE ---------- */
+const parts=[
+ {k:'want',n:'Want box',tag:'what you\u2019d change',b:'Every situation you\u2019d like to move from A to B. Filling it honestly takes real self-knowledge, not what your family, tribe or feed says you should want.',loop:'Reflection loop: wants shift as you change, so this box is a snapshot to revisit, not a contract.'},
+ {k:'reality',n:'Reality box',tag:'what\u2019s possible',b:'What\u2019s actually possible: the state of the world and your own abilities. It needs the clearest, most current facts you can get, not what was true when someone formed their opinion.',loop:'New-data loop: the world moves fast. The new information is the boss, not the box.'},
+ {k:'pool',n:'Goal pool',tag:'want \u2229 reality',b:'The overlap: things you want that are also possible. Treat it as a lab for weighing options against each other, not a menu where you grab the first familiar item.'},
+ {k:'goal',n:'Goal',tag:'where your power points',b:'Picking a goal aims your power in a direction. Power comes in several kinds, and you can spend any of them on it:',power:true},
+ {k:'strategy',n:'Strategy box',tag:'how you get there',b:'The most effective way to use your power on the goal, built from what you know rather than from what\u2019s usually done. It\u2019s a hypothesis.',loop:'Test-and-adjust loop (constant): act, get feedback, strengthen what works, cut what doesn\u2019t.'},
+ {k:'macro',n:'Red arrows',tag:'the big check',b:'Every so often, check the goal against the pool beneath it. If your wants or the world have shifted and the goal has fallen out of the pool, that calls for a big change: a new job, a move, a breakup, a swap of priorities.',loop:'Two speeds: small loops run all the time, the big check runs now and then. You need both.'}
+];
+let pk=null;
+function renderSw(dim=true){
+  $('ptabs').innerHTML=parts.map(p=>`<button data-k="${p.k}" aria-pressed="${p.k===pk}">${esc(p.n)}</button>`).join('');
+  const svg=$('swsvg');
+  svg.classList.toggle('focus',!!pk&&dim);
+  svg.querySelectorAll('.part').forEach(g=>g.classList.toggle('hl',g.dataset.p===pk||(pk==='pool'&&(g.dataset.p==='want'||g.dataset.p==='reality'))));
+  const p=parts.find(x=>x.k===pk);
+  $('panel').innerHTML=p?`<span class="tag">${esc(p.tag)}</span><h3>${esc(p.n)}</h3><p>${esc(p.b)}</p>${p.power?`<div class="power"><span class="hard">time</span><span class="hard">energy</span><span>money</span><span>persuasion</span><span>connections</span></div><p class="note" style="margin:10px 0 0">Red ones have hard limits: you can\u2019t make more of them.</p>`:''}${p.loop?`<p style="margin:0"><b>${esc(p.loop.split(':')[0])}:</b>${esc(p.loop.slice(p.loop.indexOf(':')+1))}</p>`:''}`
+   :`<span class="tag">how it fits together</span><h3>Goals form below, get chased above</h3><p>What you want and what\u2019s possible overlap into a pool of goals. Pick one, point your power at it through a strategy, and keep every box honest with loops that feed in new information.</p><p style="margin:0">A cook\u2019s version has the same boxes, but each one is filled in by someone else\u2019s recipe. Tap a part to see it.</p>`;
+}
+const steps=[
+ ['want','Start with what you actually want.','Not what your family, tribe or feed says you should want.'],
+ ['reality','Add what is actually possible right now.','The world as it is today, and your real abilities.'],
+ ['pool','The overlap is your pool of real options.','Wanted and possible. Weigh them against each other.'],
+ ['goal','Pick one. A goal points your power in a direction.','Time, energy, money, persuasion, connections.'],
+ ['strategy','Spend that power through a strategy.','Built from what you know, not from what is usually done.'],
+ ['strategy','Test it, get feedback, adjust. Constantly.','The strategy is a hypothesis, not a promise.'],
+ ['want','Meanwhile, you change and the world changes.','Reflection and new data keep both circles current.'],
+ ['macro','Now and then: is the goal still in the pool?','If it has drifted out, that calls for a bigger change of course.']
+];
+let si=7,timer=null;
+$('sDots').innerHTML=steps.map(()=>'<i></i>').join('');
+function setStep(i,intro){
+  si=i;const svg=$('swsvg');
+  svg.querySelectorAll('[data-s]').forEach(el=>el.classList.toggle('off',+el.dataset.s>i));
+  svg.classList.toggle('alive',i>=6);
+  svg.classList.remove('st7');if(i===7&&!intro){svg.getBoundingClientRect();svg.classList.add('st7')}
+  [...$('sDots').children].forEach((d,k)=>d.classList.toggle('on',k<=i));
+  const st=steps[i];
+  $('cap').innerHTML=intro?'<small>the whole picture</small>Press play to watch it build, one step at a time.':`<small>step ${i+1} of 8</small>${esc(st[1])}<div class="note" style="font:500 15px/1.45 Inter;margin-top:6px">${esc(st[2])}</div>`;
+  pk=intro?null:st[0];renderSw(false);
+  $('sPrev').disabled=i===0;$('sNext').disabled=i===7;
+}
+function stop(){clearInterval(timer);timer=null;$('sPlay').textContent=si===7?'Replay the story':'Play the story'}
+function play(){if(timer){stop();return}if(si===7)setStep(0);$('sPlay').textContent='Pause';timer=setInterval(()=>{if(si<7)setStep(si+1);if(si===7)stop()},2900)}
+$('sPlay').addEventListener('click',play);
+$('sPrev').addEventListener('click',()=>{stop();if(si>0)setStep(si-1)});
+$('sNext').addEventListener('click',()=>{stop();if(si<7)setStep(si+1)});
+setStep(7,true);
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!calm&&'IntersectionObserver' in window){const sio=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){sio.disconnect();setStep(0);play()}},{threshold:.6});sio.observe($('swsvg'))}
+const pick=k=>{if(timer)stop();if(si<7)setStep(7,true);pk=pk===k?null:k;renderSw()};
+$('ptabs').addEventListener('click',e=>{const t=e.target.closest('button');if(t)pick(t.dataset.k)});
+$('swsvg').addEventListener('click',e=>{const g=e.target.closest('.part');if(g)pick(g.dataset.p)});
+
+/* ---------- BARS ---------- */
+const cre=[[5,98],[10,30],[15,12],[25,2]];
+$('bars').innerHTML=cre.map(([a,v])=>`<div class="brow"><span>Age ${a}</span><div class="btrack"><div class="bfill" style="width:${v}%"></div></div><span>${v}%</span></div>`).join('');
+
+/* ---------- RELAY ---------- */
+const face=(c,h)=>`<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="34" r="20" fill="var(--skin)"/>${h}<circle cx="24" cy="34" r="2.6" fill="#0f1630"/><circle cx="36" cy="34" r="2.6" fill="#0f1630"/><path d="M24 44 q6 3 12 0" stroke="#0f1630" stroke-width="2.4" fill="none" stroke-linecap="round"/><rect x="14" y="54" width="32" height="6" rx="3" fill="${c}"/></svg>`;
+const ppl=[['You','var(--tom)','<path d="M12 28 q18 -18 36 0" fill="#0f1630"/>'],['Parent','var(--tile)','<path d="M10 30 q20 -22 40 0 l0 -6 q-20 -12 -40 0z" fill="#6b4a2b"/>'],['Grandparent','var(--butter)','<path d="M12 26 q18 -12 36 0" fill="none" stroke="#c9d1e6" stroke-width="7" stroke-linecap="round"/>'],['Their parent','var(--steel)','<rect x="12" y="12" width="36" height="8" rx="2" fill="#0f1630"/><rect x="18" y="2" width="24" height="12" rx="3" fill="#0f1630"/>']];
+$('relay').innerHTML=ppl.map(([n,c,h],i)=>`<div class="p" style="--d:${i*.9}s">${face(c,h)}${esc(n)}</div>${i<ppl.length-1?`<span class="ar" style="--d:${i*.9+.45}s">because <i class="arr">\u2192</i></span>`:''}`).join('')+`<span class="ar" style="--d:3.1s"><i class="arr">\u2192</i></span><div class="p" style="width:auto;max-width:150px"><span class="hand" style="font-size:22px;color:var(--tom);line-height:1.1">a world that no longer exists</span></div>`;
+
+/* ---------- TRIBES ---------- */
+const tdesc={
+ c:`<p class="versus">Who you are decides which tribes you join.</p><p>Your identity comes first. You joined because the tribe matches it, and if you change or it changes, you can leave. You reach your own conclusions and happen to share some.</p><p style="margin:0">Loose tribes, a strong sense of self. The tribe is a tool you use.</p>`,
+ b:`<p class="versus">The tribe decides who you are.</p><p>The tribe\u2019s dogma <i>is</i> your identity. When it shifts, you shift with it, and you can\u2019t change on your own. You don\u2019t reach conclusions; you are the conclusions.</p><p style="margin:0">It pays out real things (belonging, security, certainty), which is why it\u2019s sticky. It also defines itself by who it hates.</p>`
+};
+let tm=store.tm||'c';
+function renderTribe(){
+  $('tc').setAttribute('aria-pressed',tm==='c');$('tb').setAttribute('aria-pressed',tm==='b');
+  const me=$('meC'),tr=$('tribeC'),f=$('meFace');
+  if(tm==='c'){me.setAttribute('cx',170);me.setAttribute('r',100);tr.setAttribute('cx',290);tr.setAttribute('r',110);f.style.transform='translate(170px,160px) scale(1)';$('meL').setAttribute('x',70)}
+  else{me.setAttribute('cx',180);me.setAttribute('r',36);tr.setAttribute('cx',180);tr.setAttribute('r',140);f.style.transform='translate(180px,160px) scale(.42)';$('meL').setAttribute('x',166)}
+  $('them').setAttribute('opacity',tm==='b'?1:0);$('crowd').style.transform=tm==='b'?'translate(180px,160px) scale(1.4)':'translate(290px,160px) scale(1)';$('tribeL').setAttribute('x',tm==='b'?250:350);
+  $('tdesc').innerHTML=tdesc[tm];
+}
+$('tc').addEventListener('click',()=>{tm='c';store.tm=tm;save();renderTribe()});
+$('tb').addEventListener('click',()=>{tm='b';store.tm=tm;save();renderTribe()});
+renderTribe();
+
+/* ---------- FEAR ---------- */
+const fears=[
+ ['Public speaking',82,12],['Asking for a raise',64,10],['Looking stupid in a meeting',70,6],['Starting a side business',74,28],['Being rejected on a date',68,8],['Quitting a job you hate',78,34],['Texting while driving',14,92],['Staying 20 years in the wrong career',18,52],['Skipping a health check',10,80]
+];
+let fm='f';
+function renderFear(){
+  $('ff').setAttribute('aria-pressed',fm==='f');$('fr').setAttribute('aria-pressed',fm==='r');
+  const sc=$('scale');
+  if(!sc.querySelector('.dot'))sc.insertAdjacentHTML('beforeend',fears.map((f,i)=>`<div class="dot" style="top:${22+i*(70/(fears.length-1))}%">${esc(f[0])}</div>`).join(''));
+  const narrow=sc.clientWidth<520;
+  sc.querySelectorAll('.dot').forEach((d,i)=>{let x=fears[i][fm==='f'?1:2];if(narrow)x=Math.min(Math.max(x,32),68);d.style.left=x+'%';d.style.borderColor=fm==='r'&&fears[i][2]>62?'var(--tom)':'var(--ink)';d.classList.toggle('scared',fm==='f'&&fears[i][1]>60)});
+}
+let fauto=null;const fstop=()=>{clearInterval(fauto);fauto=null};
+$('ff').addEventListener('click',()=>{fstop();fm='f';renderFear()});
+$('fr').addEventListener('click',()=>{fstop();fm='r';renderFear()});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){const fio=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){if(!fauto&&fio.live!==false)fauto=setInterval(()=>{fm=fm==='f'?'r':'f';renderFear()},3400)}else fstop()},{threshold:.5});$('ff').addEventListener('click',()=>{fio.live=false});$('fr').addEventListener('click',()=>{fio.live=false});fio.observe($('scale'))}
+renderFear();
+const fro=new ResizeObserver(renderFear);fro.observe($('scale'));
+
+/* ---------- EMPEROR ---------- */
+const fig=(body,eyes,mouth,extra)=>`<svg viewBox="0 0 130 130" aria-hidden="true"><path d="M30 130 C30 92 44 78 65 78 C86 78 100 92 100 130Z" fill="${body}"/><circle cx="65" cy="52" r="28" fill="var(--skin)"/>${eyes}${mouth}${extra||''}</svg>`;
+const E=[
+ {n:'Proud cook',d:'Sees the clothes. Fully believes the dogma and doesn\u2019t know it\u2019s dogma.',s:fig('var(--steel)','<circle cx="55" cy="50" r="3.5" fill="#0f1630"/><circle cx="75" cy="50" r="3.5" fill="#0f1630"/>','<path d="M52 64 q13 10 26 0" stroke="#0f1630" stroke-width="3.5" fill="none" stroke-linecap="round"/>','<g class="sparkle"><path d="M104 22 l4 9 l9 4 l-9 4 l-4 9 l-4 -9 l-9 -4 l9 -4z" fill="var(--butter)"/></g>')},
+ {ep:'1',t:'You don\u2019t know as much as you thought'},
+ {n:'Insecure cook',d:'Sees no clothes, but assumes everyone else knows better. Copies the crowd to hide it.',s:fig('var(--steel)','<circle cx="55" cy="52" r="3.5" fill="#0f1630"/><circle cx="75" cy="52" r="3.5" fill="#0f1630"/>','<path d="M54 68 q11 -6 22 0" stroke="#0f1630" stroke-width="3.5" fill="none" stroke-linecap="round"/>','<path d="M96 30 q8 -10 0 -18" stroke="var(--tom)" stroke-width="3" fill="none"/><text x="100" y="28" font-family="Caveat" font-weight="700" font-size="24" fill="var(--tom)">?</text>')},
+ {ep:'2',t:'Nobody else knows much either'},
+ {n:'Self-loathing cook',d:'Knows the emperor is naked and that no one knows better. Stays silent anyway.',s:fig('var(--steel)','<path d="M50 52 h10 M70 52 h10" stroke="#0f1630" stroke-width="3.5" stroke-linecap="round"/>','<path d="M56 68 h18" stroke="#0f1630" stroke-width="3.5" stroke-linecap="round"/>','<rect x="44" y="62" width="42" height="12" rx="4" fill="var(--tom)" opacity=".85"/>')},
+ {ep:'3',t:'The stakes are lower than they feel'},
+ {n:'Chef',d:'Has the same thoughts, and says it out loud: “he isn\u2019t wearing anything.”',s:fig('#fff','<circle cx="55" cy="50" r="3.5" fill="#0f1630"/><circle cx="75" cy="50" r="3.5" fill="#0f1630"/>','<ellipse cx="65" cy="66" rx="8" ry="7" fill="#0f1630"/>','<g class="bob"><path d="M96 20 h28 a6 6 0 0 1 6 6 v14 a6 6 0 0 1 -6 6 h-14 l-8 8 v-8 h-6 a6 6 0 0 1 -6 -6 v-14 a6 6 0 0 1 6 -6z" fill="#fff"/><text x="110" y="40" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="18" fill="var(--tom)">!</text></g>')}
+];
+$('emp').innerHTML=E.map(e=>e.ep?`<div class="ep"><span>\u2192</span><div>Epiphany ${e.ep}:<br>${esc(e.t)}</div></div>`:`<div class="who">${e.s}<div><h3>${esc(e.n)}</h3><p>${esc(e.d)}</p></div></div>`).join('');
+
+/* ---------- KIT ---------- */
+const kit=[
+ ['Play the why game','Take one strong belief and ask why until you hit the floor. Lab or church?'],
+ ['Downgrade a certainty','Find something you feel 100% sure of with no data behind it. Call it a hypothesis.'],
+ ['Break a price down','Pick something “expensive” and list what it\u2019s made of. Where does the gap go?'],
+ ['Ask “what should this be?”','Not “how do I improve it?” Let the old assumptions drop out.'],
+ ['Refresh your Want box','Write what you want now. Cross out anything that\u2019s really someone else\u2019s want.'],
+ ['Check for lag','Ask whether the common view has caught up with what\u2019s true today.'],
+ ['Run the change-of-heart test','Notice how your tribe would react if you changed your mind. Is that a tool or a cage?'],
+ ['Steelman the other side','State their best argument well enough that they\u2019d agree with how you put it.'],
+ ['Do one chef-lab thing','Something socially scary but survivable. Notice that nothing bad happens.'],
+ ['Run one experiment','Treat a plan as a test. Decide in advance what result would change your mind.']
+];
+store.kit=store.kit||{};
+$('kitlist').innerHTML=kit.map(([t,d],i)=>`<li><label for="k${i}"><input type="checkbox" id="k${i}"><div><b>${esc(t)}</b><span>${esc(d)}</span></div></label></li>`).join('');
+function syncKit(){const n=kit.filter((_,i)=>$('k'+i).checked).length;$('pc').textContent=`${n} of ${kit.length} tried`;$('pf').style.width=(n/kit.length*100)+'%'}
+kit.forEach((_,i)=>{const c=$('k'+i);c.checked=!!store.kit[i];c.addEventListener('change',()=>{store.kit[i]=c.checked;save();syncKit()})});
+$('reset').addEventListener('click',()=>{kit.forEach((_,i)=>{$('k'+i).checked=false});store.kit={};save();syncKit()});
+syncKit();
+
+/* ---------- KITCHEN MAP ---------- */
+const areas=['Career','Money','Health','Politics','Relationships','What you think of yourself'];
+const lv=['Strict','Confident','Innovator','Chef'];
+const sample={Career:2,Money:1,Health:1,Politics:0,Relationships:1,'What you think of yourself':0};
+let km=store.km||null;const rated=!!km;km=km||{...sample};
+function renderKm(){
+  $('areas').innerHTML=areas.map((a,ai)=>`<div class="area"><b>${esc(a)}</b><div class="seg" role="group" aria-label="${esc(a)}">${lv.map((l,i)=>`<button type="button" id="a${ai}l${i}" data-a="${ai}" data-l="${i}" aria-pressed="${km[a]===i}">${l}</button>`).join('')}</div></div>`).join('');
+  const vals=areas.map(a=>km[a]);const avg=vals.reduce((x,y)=>x+y,0)/vals.length;
+  const lo=areas.filter(a=>km[a]===Math.min(...vals)),hi=areas.filter(a=>km[a]===Math.max(...vals));
+  const cols=['#c9d1e6','#ffd15c','#ff9a6b','#d7263d'];
+  $('verdict').innerHTML=`<span class="kick">your kitchen</span><h3>${avg<1?'Mostly following recipes':avg<2?'A confident cook, mostly':avg<2.75?'Remixing, often inventing':'Chef across the board'}</h3><div class="meter">${areas.map(a=>`<i title="${esc(a)}" style="background:${cols[km[a]]}"></i>`).join('')}</div><p class="note" style="margin:0 0 14px">${areas.map(a=>esc(a==='What you think of yourself'?'Self':a)).join(' · ')}</p><p>Most chef-like: <b>${esc(hi.join(', '))}</b>.</p><p style="margin:0">Most recipe-bound: <b>${esc(lo.join(', '))}</b>. Take one belief from there and run the <a href="#why">why game</a> on it.</p>`;
+}
+$('areas').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;km[areas[+b.dataset.a]]=+b.dataset.l;store.km=km;save();$('sample').textContent='Saved in this browser only.';renderKm()});
+if(rated)$('sample').textContent='Saved in this browser only.';
+renderKm();
+
+/* ---------- SCENE PANNING ---------- */
+document.querySelectorAll('svg.scene,svg.scene2').forEach(sv=>{const w=document.createElement('div');w.className='pan';w.tabIndex=0;w.setAttribute('role','region');w.setAttribute('aria-label','Illustration, scroll sideways on small screens');sv.before(w);w.append(sv);w.insertAdjacentHTML('afterend','<p class="note panhint">Swipe sideways to see the whole scene.</p>')});
+const centerPans=()=>document.querySelectorAll('.pan').forEach(w=>{if(w.scrollWidth>w.clientWidth+4&&!w.dataset.moved)w.scrollLeft=(w.scrollWidth-w.clientWidth)/2});
+document.querySelectorAll('.pan').forEach(w=>w.addEventListener('scroll',()=>{w.dataset.moved=1},{passive:true,once:true}));
+requestAnimationFrame(()=>{centerPans();document.querySelectorAll('.pan').forEach(w=>delete w.dataset.moved)});
+const pro=new ResizeObserver(()=>requestAnimationFrame(centerPans));pro.observe(document.body);
+
+/* ---------- SQUIGGLES ---------- */
+document.querySelectorAll('section.band:not(.final) h2').forEach(h=>h.insertAdjacentHTML('afterend','<svg class="squig" viewBox="0 0 170 16" aria-hidden="true"><path d="M3 9 Q 13 1 23 9 T 43 9 T 63 9 T 83 9 T 103 9 T 123 9 T 143 9 T 166 9"/></svg>'));
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('.smil').forEach(g=>g.remove());
+
+/* ---------- NAV PROGRESS ---------- */
+const links=[...document.querySelectorAll('nav.top a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+let ticking=false;
+function onScroll(){ticking=false;const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);$('prog').style.width=(p*100)+'%';$('prog').style.opacity=p>.004?1:0;
+  let cur=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<window.innerHeight*.35)cur=i});
+  links.forEach((a,i)=>a.classList.toggle('on',i===cur));
+  if(cur>=0){const a=links[cur],sc=a.parentElement;const l=a.offsetLeft-sc.clientWidth/2+a.clientWidth/2;if(Math.abs(sc.scrollLeft-l)>40)sc.scrollTo({left:l,behavior:'smooth'})}}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+onScroll();
+}
+</script>
+</body>
+</html>
